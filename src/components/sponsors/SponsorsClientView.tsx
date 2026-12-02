@@ -11,9 +11,7 @@ import {
   Handshake,
   ExternalLink,
   ArrowRight,
-  Award,
   Sparkles,
-  ShieldCheck,
   X,
   CheckCircle2,
   AlertCircle,
@@ -21,6 +19,7 @@ import {
   Building2,
   Mail,
   Phone,
+  Briefcase,
 } from "lucide-react";
 import type { Sponsor, PartnerBenefit } from "@/data/sponsors";
 import type { FlexCarouselProps } from "./FlexCarousel";
@@ -486,15 +485,6 @@ export default function SponsorsClientView({
         </div>
 
         <div className="relative max-w-7xl mx-auto px-6 md:px-12">
-          {/* Eyebrow Tag */}
-          <div
-            data-aos="fade-down"
-            className="inline-flex items-center gap-2 px-3 py-1 bg-red/10 border border-red/40 text-red text-xs md:text-sm tracking-widest uppercase mb-6"
-          >
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Official Industry & Institutional Partners</span>
-          </div>
-
           {/* Main Title & Subtitle */}
           <div data-aos="fade-up" className="max-w-4xl">
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight uppercase leading-none mb-6">
@@ -550,17 +540,9 @@ export default function SponsorsClientView({
       <section className="relative py-16 md:py-24 bg-neutral-950/60 border-b border-neutral-900">
         <div className="max-w-7xl mx-auto px-6 md:px-12 mb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
-            <div className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-red mb-2">
-              <span className="w-2 h-2 bg-red inline-block" />
-              <span>Interactive 3D Carousel</span>
-            </div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-tight">
               Featured Partner Technologies
             </h2>
-            <p className="text-sm sm:text-base text-neutral-400 mt-2 max-w-2xl">
-              Drag, swipe, or use your arrow keys to explore our partners. Click on any card to focus
-              and inspect details.
-            </p>
           </div>
 
           {/* Active Partner Pill (No Tiers) */}
@@ -655,17 +637,9 @@ export default function SponsorsClientView({
       {/* SECTION 3: OUR SPONSORS & PARTNERS (COMPLETELY TIER-FREE SHOWCASE) */}
       <section className="py-20 md:py-28 max-w-7xl mx-auto px-6 md:px-12">
         <div className="border-b border-neutral-900 pb-8 mb-16">
-          <div className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-red mb-2">
-            <ShieldCheck className="w-4 h-4" />
-            <span>Strategic Alliance</span>
-          </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold uppercase tracking-tight">
             Our Partners
           </h2>
-          <p className="text-sm sm:text-base text-neutral-400 mt-2 max-w-2xl">
-            Meet the innovative technology providers, simulation architects, and institutional sponsors
-            who empower our engineering teams.
-          </p>
         </div>
 
         {/* Clean, Unified Partner Grid with zero tier classifications */}
@@ -719,17 +693,9 @@ export default function SponsorsClientView({
       <section className="py-20 md:py-28 bg-neutral-950/80 border-y border-neutral-900 relative">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-red mb-2">
-              <Award className="w-4 h-4" />
-              <span>Strategic Collaboration</span>
-            </div>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold uppercase tracking-tight">
               Why Partner With Us?
             </h2>
-            <p className="text-sm sm:text-base text-neutral-400 mt-3 leading-relaxed">
-              Partnering with SRM Team Robocon creates tangible technical and brand dividends for your
-              organization, linking industrial solutions with rigorous competition robotics.
-            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -760,6 +726,29 @@ export default function SponsorsClientView({
                 </div>
               );
             })}
+            <div
+              key="Talent Access"
+              data-aos="fade-up"
+              data-aos-delay={benefits.length * 80}
+              className="bg-black border border-neutral-800 hover:border-red p-8 flex flex-col justify-between transition-all duration-300 group"
+            >
+              <div>
+                <div className="w-12 h-12 bg-neutral-900 border border-neutral-700 flex items-center justify-center text-red group-hover:bg-red group-hover:text-white transition-colors duration-200 mb-6">
+                  <Briefcase className="w-6 h-6" />
+                </div>
+                <h3 className="text-lg md:text-xl font-bold text-white uppercase tracking-tight mb-3">
+                  Talent Access
+                </h3>
+                <p className="text-sm text-neutral-400 leading-relaxed">
+                  Connect with engineering students trained in autonomous robotics, embedded systems,
+                  computer vision, and precision mechanical design.
+                </p>
+              </div>
+              <div className="pt-6 mt-6 border-t border-neutral-900 flex items-center gap-2 text-xs uppercase tracking-widest text-neutral-500 group-hover:text-red transition-colors">
+                <span>Key Partner Advantage</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -772,12 +761,8 @@ export default function SponsorsClientView({
         </div>
 
         <div className="relative max-w-4xl mx-auto px-6 md:px-12 flex flex-col items-center justify-center" data-aos="fade-up">
-          <div className="inline-block px-3 py-1 bg-red/10 border border-red/40 text-red text-xs md:text-sm tracking-widest uppercase mb-6 font-bold">
-            Join Our Innovation Journey
-          </div>
-
           <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold uppercase tracking-tight mb-6">
-            Become a Part of Our Journey
+            Dare to join our journey
           </h2>
 
           <p className="text-base sm:text-lg md:text-xl text-neutral-300 max-w-2xl mx-auto leading-relaxed mb-10">
@@ -795,11 +780,6 @@ export default function SponsorsClientView({
               Become a Sponsor
             </button>
           </div>
-
-          {/* Institutional note */}
-          <p className="text-xs uppercase tracking-widest text-neutral-500 mt-12">
-            SRM Team ROBOCON Lab • Aarush Building, SRMIST Main Campus, Kattankulathur
-          </p>
         </div>
       </section>
 
@@ -899,9 +879,8 @@ export default function SponsorsClientView({
                         value={formData.companyName}
                         onChange={handleInputChange}
                         placeholder="e.g. Acme Robotics Inc."
-                        className={`w-full bg-[#111318] border ${
-                          formErrors.companyName ? "border-red" : "border-neutral-800"
-                        } focus:border-red focus:outline-none text-white text-sm px-3.5 py-2.5 transition-colors placeholder:text-neutral-600`}
+                        className={`w-full bg-[#111318] border ${formErrors.companyName ? "border-red" : "border-neutral-800"
+                          } focus:border-red focus:outline-none text-white text-sm px-3.5 py-2.5 transition-colors placeholder:text-neutral-600`}
                       />
                       {formErrors.companyName && (
                         <p className="text-red text-xs mt-1">{formErrors.companyName}</p>
@@ -919,9 +898,8 @@ export default function SponsorsClientView({
                         value={formData.companyWebsite}
                         onChange={handleInputChange}
                         placeholder="e.g. https://acmerobotics.com"
-                        className={`w-full bg-[#111318] border ${
-                          formErrors.companyWebsite ? "border-red" : "border-neutral-800"
-                        } focus:border-red focus:outline-none text-white text-sm px-3.5 py-2.5 transition-colors placeholder:text-neutral-600`}
+                        className={`w-full bg-[#111318] border ${formErrors.companyWebsite ? "border-red" : "border-neutral-800"
+                          } focus:border-red focus:outline-none text-white text-sm px-3.5 py-2.5 transition-colors placeholder:text-neutral-600`}
                       />
                       {formErrors.companyWebsite && (
                         <p className="text-red text-xs mt-1">{formErrors.companyWebsite}</p>
@@ -948,9 +926,8 @@ export default function SponsorsClientView({
                         value={formData.contactName}
                         onChange={handleInputChange}
                         placeholder="e.g. Jane Doe"
-                        className={`w-full bg-[#111318] border ${
-                          formErrors.contactName ? "border-red" : "border-neutral-800"
-                        } focus:border-red focus:outline-none text-white text-sm px-3.5 py-2.5 transition-colors placeholder:text-neutral-600`}
+                        className={`w-full bg-[#111318] border ${formErrors.contactName ? "border-red" : "border-neutral-800"
+                          } focus:border-red focus:outline-none text-white text-sm px-3.5 py-2.5 transition-colors placeholder:text-neutral-600`}
                       />
                       {formErrors.contactName && (
                         <p className="text-red text-xs mt-1">{formErrors.contactName}</p>
@@ -968,9 +945,8 @@ export default function SponsorsClientView({
                         value={formData.officialEmail}
                         onChange={handleInputChange}
                         placeholder="e.g. jane@company.com"
-                        className={`w-full bg-[#111318] border ${
-                          formErrors.officialEmail ? "border-red" : "border-neutral-800"
-                        } focus:border-red focus:outline-none text-white text-sm px-3.5 py-2.5 transition-colors placeholder:text-neutral-600`}
+                        className={`w-full bg-[#111318] border ${formErrors.officialEmail ? "border-red" : "border-neutral-800"
+                          } focus:border-red focus:outline-none text-white text-sm px-3.5 py-2.5 transition-colors placeholder:text-neutral-600`}
                       />
                       {formErrors.officialEmail && (
                         <p className="text-red text-xs mt-1">{formErrors.officialEmail}</p>
@@ -988,9 +964,8 @@ export default function SponsorsClientView({
                         value={formData.phoneNumber}
                         onChange={handleInputChange}
                         placeholder="e.g. +91 98765 43210"
-                        className={`w-full bg-[#111318] border ${
-                          formErrors.phoneNumber ? "border-red" : "border-neutral-800"
-                        } focus:border-red focus:outline-none text-white text-sm px-3.5 py-2.5 transition-colors placeholder:text-neutral-600`}
+                        className={`w-full bg-[#111318] border ${formErrors.phoneNumber ? "border-red" : "border-neutral-800"
+                          } focus:border-red focus:outline-none text-white text-sm px-3.5 py-2.5 transition-colors placeholder:text-neutral-600`}
                       />
                       {formErrors.phoneNumber && (
                         <p className="text-red text-xs mt-1">{formErrors.phoneNumber}</p>
@@ -1014,9 +989,8 @@ export default function SponsorsClientView({
                       name="supportType"
                       value={formData.supportType}
                       onChange={handleInputChange}
-                      className={`w-full bg-[#111318] border ${
-                        formErrors.supportType ? "border-red" : "border-neutral-800"
-                      } focus:border-red focus:outline-none text-white text-sm px-3.5 py-2.5 transition-colors`}
+                      className={`w-full bg-[#111318] border ${formErrors.supportType ? "border-red" : "border-neutral-800"
+                        } focus:border-red focus:outline-none text-white text-sm px-3.5 py-2.5 transition-colors`}
                     >
                       <option value="" disabled className="bg-[#111318] text-neutral-500">
                         Select type of support
@@ -1050,9 +1024,8 @@ export default function SponsorsClientView({
                       value={formData.partnershipDetails}
                       onChange={handleInputChange}
                       placeholder="Please describe how you would like to collaborate with SRM Team Robocon (e.g. equipment provisioning, technical licensing, financial support, etc.)..."
-                      className={`w-full bg-[#111318] border ${
-                        formErrors.partnershipDetails ? "border-red" : "border-neutral-800"
-                      } focus:border-red focus:outline-none text-white text-sm px-3.5 py-2.5 transition-colors placeholder:text-neutral-600 resize-y`}
+                      className={`w-full bg-[#111318] border ${formErrors.partnershipDetails ? "border-red" : "border-neutral-800"
+                        } focus:border-red focus:outline-none text-white text-sm px-3.5 py-2.5 transition-colors placeholder:text-neutral-600 resize-y`}
                     />
                     {formErrors.partnershipDetails && (
                       <p className="text-red text-xs mt-1">{formErrors.partnershipDetails}</p>
