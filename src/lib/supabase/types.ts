@@ -9,6 +9,68 @@ export type Database = {
         Update: Partial<import("../team-splits").TeamSplit>;
         Relationships: [];
       };
+      team_tasks: {
+        Row: {
+          id: string;
+          title: string;
+          description: string;
+          priority: string;
+          points: number;
+          due_at: string | null;
+          assignee_member_id: string;
+          assignee_name: string;
+          assignee_domain: string;
+          created_by_key: string;
+          created_by_member_id: string | null;
+          created_by_name: string;
+          status: string;
+          progress_percent: number;
+          progress_note: string;
+          proof_url: string | null;
+          has_unverified_update: boolean;
+          submitted_at: string | null;
+          last_progress_at: string | null;
+          review_note: string | null;
+          verified_at: string | null;
+          verified_by_key: string | null;
+          verified_by_name: string | null;
+          events: Json;
+          version: number;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          title: string;
+          description?: string;
+          priority?: string;
+          points: number;
+          due_at?: string | null;
+          assignee_member_id: string;
+          assignee_name: string;
+          assignee_domain: string;
+          created_by_key: string;
+          created_by_member_id?: string | null;
+          created_by_name: string;
+          status?: string;
+          progress_percent?: number;
+          progress_note?: string;
+          proof_url?: string | null;
+          has_unverified_update?: boolean;
+          submitted_at?: string | null;
+          last_progress_at?: string | null;
+          review_note?: string | null;
+          verified_at?: string | null;
+          verified_by_key?: string | null;
+          verified_by_name?: string | null;
+          events?: Json;
+          version?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["team_tasks"]["Insert"]>;
+        Relationships: [];
+      };
       members: {
         Row: {
           id: string;
