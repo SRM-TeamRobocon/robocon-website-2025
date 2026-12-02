@@ -69,6 +69,7 @@ export default function Home() {
               >
                 <Image
                   src={"/LOGO.png"}
+                  unoptimized
                   alt="SRM Team Robocon logo"
                   width={400}
                   height={400}
