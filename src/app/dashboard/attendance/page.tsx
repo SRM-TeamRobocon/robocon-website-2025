@@ -155,9 +155,9 @@ export default function AttendanceBoardPage() {
     const [streakDomainFilter, setStreakDomainFilter] = useState("all");
     const [streakSearch, setStreakSearch] = useState("");
     const [streakActiveOnly, setStreakActiveOnly] = useState(false);
+    const [isLiveInExpanded, setIsLiveInExpanded] = useState(false);
     const [isStreakExpanded, setIsStreakExpanded] = useState(false);
     const [isGhostExpanded, setIsGhostExpanded] = useState(false);
-    const [streakDisplayLimit, setStreakDisplayLimit] = useState<number | "all">(5);
 
     const [correcting, setCorrecting] = useState(false);
     const [showCorrectionForm, setShowCorrectionForm] = useState(false);
@@ -590,9 +590,13 @@ export default function AttendanceBoardPage() {
 
     const displayedStreakEntries = useMemo(() => {
         if (!isStreakExpanded) return filteredStreakLeaderboard.slice(0, 3);
-        if (streakDisplayLimit === "all") return filteredStreakLeaderboard;
-        return filteredStreakLeaderboard.slice(0, streakDisplayLimit);
-    }, [filteredStreakLeaderboard, streakDisplayLimit, isStreakExpanded]);
+        return filteredStreakLeaderboard;
+    }, [filteredStreakLeaderboard, isStreakExpanded]);
+
+    const displayedLiveIn = useMemo(() => {
+        if (!isLiveInExpanded) return liveIn.slice(0, 3);
+        return liveIn;
+    }, [liveIn, isLiveInExpanded]);
 
     const displayedGhosts = useMemo(() => {
         if (!isGhostExpanded) return ghosts.slice(0, 3);
@@ -601,11 +605,6 @@ export default function AttendanceBoardPage() {
 
     const activeStreaksCount = useMemo(
         () => streakLeaderboard.filter((e) => e.isCurrentLive && e.currentStreak >= 1).length,
-        [streakLeaderboard]
-    );
-
-    const lostStreaksCount = useMemo(
-        () => streakLeaderboard.filter((e) => !e.isCurrentLive).length,
         [streakLeaderboard]
     );
 
@@ -857,42 +856,69 @@ export default function AttendanceBoardPage() {
             </div>
 
             <div className="grid gap-6 lg:grid-cols-2">
-                <Card className="p-5 sm:p-6">
-                    <h2 className="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-white">
-                        <span className="relative flex h-2 w-2">
-                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red opacity-75" />
-                            <span className="relative inline-flex h-2 w-2 rounded-full bg-red" />
-                        </span>
-                        In the lab
-                    </h2>
-                    {loading ? (
-                        <div className="space-y-2">
-                            {[0, 1, 2].map((i) => (
-                                <div key={i} className="h-12 animate-pulse bg-white/5" />
-                            ))}
-                        </div>
-                    ) : liveIn.length === 0 ? (
-                        <p className="text-sm text-gray-500">Nobody&apos;s checked in right now.</p>
-                    ) : (
-                        <div className="space-y-2">
-                            {liveIn.map((m) => (
-                                <button
-                                    key={m.memberAccountId}
-                                    onClick={() => setSelected(m)}
-                                    className="flex w-full items-center justify-between border border-white/5 bg-black/20 px-3 py-2.5 text-left transition hover:border-white/20"
-                                >
-                                    <div className="min-w-0">
-                                        <p className="flex items-center gap-1.5 truncate text-sm font-semibold text-white">
-                                            {m.name}
-                                            {overnightIds.has(m.memberAccountId) && (
-                                                <Moon className="h-3.5 w-3.5 shrink-0 text-indigo-400" strokeWidth={2} />
-                                            )}
-                                        </p>
-                                        <p className="text-[10px] uppercase tracking-wider text-gray-500">{m.domain}</p>
-                                    </div>
-                                    <span className="shrink-0 font-mono text-xs text-red">since {new Date(m.lastTapMs).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
-                                </button>
-                            ))}
+                <Card className="p-5 sm:p-6 flex flex-col justify-between">
+                    <div>
+                        <h2 className="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-white">
+                            <span className="relative flex h-2 w-2">
+                                <span className="absolute inline-flex h-full w-full animate-ping bg-red opacity-75" />
+                                <span className="relative inline-flex h-2 w-2 bg-red" />
+                            </span>
+                            In the lab
+                        </h2>
+                        {loading ? (
+                            <div className="space-y-2">
+                                {[0, 1, 2].map((i) => (
+                                    <div key={i} className="h-12 animate-pulse bg-white/5" />
+                                ))}
+                            </div>
+                        ) : liveIn.length === 0 ? (
+                            <p className="text-sm text-gray-500">Nobody&apos;s checked in right now.</p>
+                        ) : (
+                            <div className="space-y-2">
+                                {displayedLiveIn.map((m) => (
+                                    <button
+                                        key={m.memberAccountId}
+                                        onClick={() => setSelected(m)}
+                                        className="flex w-full items-center justify-between border border-white/5 bg-black/20 px-3 py-2.5 text-left transition hover:border-white/20"
+                                    >
+                                        <div className="min-w-0">
+                                            <p className="flex items-center gap-1.5 truncate text-sm font-semibold text-white">
+                                                {m.name}
+                                                {overnightIds.has(m.memberAccountId) && (
+                                                    <Moon className="h-3.5 w-3.5 shrink-0 text-indigo-400" strokeWidth={2} />
+                                                )}
+                                            </p>
+                                            <p className="text-[10px] uppercase tracking-wider text-gray-500">{m.domain}</p>
+                                        </div>
+                                        <span className="shrink-0 font-mono text-xs text-red">since {new Date(m.lastTapMs).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
+                                    </button>
+                                ))}
+                            </div>
+                        )}
+                    </div>
+                    {!loading && liveIn.length > 3 && (
+                        <div className="mt-4 flex items-center justify-between gap-3 border-t border-white/5 pt-3 text-xs text-gray-400">
+                            <span>
+                                Showing <strong className="text-white font-semibold">{displayedLiveIn.length}</strong> of{" "}
+                                <strong className="text-white font-semibold">{liveIn.length}</strong>
+                            </span>
+                            <button
+                                type="button"
+                                onClick={() => setIsLiveInExpanded((prev) => !prev)}
+                                className="inline-flex items-center gap-1 font-semibold text-red hover:text-red/80 transition"
+                            >
+                                {isLiveInExpanded ? (
+                                    <>
+                                        Show less
+                                        <ChevronUp className="h-3.5 w-3.5" />
+                                    </>
+                                ) : (
+                                    <>
+                                        Show more ({liveIn.length - 3})
+                                        <ChevronDown className="h-3.5 w-3.5" />
+                                    </>
+                                )}
+                            </button>
                         </div>
                     )}
                 </Card>
@@ -914,7 +940,7 @@ export default function AttendanceBoardPage() {
                                     <div className="mb-1 flex items-center justify-between text-xs">
                                         <span className="flex items-center gap-2 font-bold text-gray-300">
                                             {index === 0 && (
-                                                <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-black border border-amber-500/50 shadow-[0_0_8px_rgba(245,158,11,0.3)]">
+                                                <span className="inline-flex h-5 w-5 items-center justify-center bg-amber-500/20 text-amber-300 text-[10px] font-black border border-amber-500/50">
                                                     1
                                                 </span>
                                             )}
@@ -935,217 +961,109 @@ export default function AttendanceBoardPage() {
             </div>
 
             {/* Streak Leaderboard */}
-            <Card className="p-4 sm:p-5 transition-all">
-                {/* Header / Expand Trigger Bar */}
+            <Card className="p-5 sm:p-6">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <button
-                        type="button"
-                        onClick={() => setIsStreakExpanded((prev) => !prev)}
-                        className="group flex items-center gap-3 text-left focus:outline-none"
-                    >
-                        <div className="relative flex items-center justify-center">
-                            <span className="absolute -inset-0.5 bg-amber-500/20 blur-[2px]" />
-                            <Flame className="relative h-5 w-5 text-amber-400 fill-amber-400/90 drop-shadow-[0_0_4px_rgba(245,158,11,0.45)]" />
-                        </div>
-                        <div>
-                            <div className="flex items-center gap-2">
-                                <h2 className="text-sm font-bold uppercase tracking-widest text-white group-hover:text-amber-300 transition-colors">
-                                    {streakActiveOnly ? "Active Streak Leaderboard" : "Streak Leaderboard"}
-                                </h2>
-                                <span className="bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-300 border border-amber-500/25">
-                                    {filteredStreakLeaderboard.length} {filteredStreakLeaderboard.length === 1 ? "member" : "members"}
-                                </span>
-                            </div>
-                            <p className="mt-0.5 text-xs text-gray-400">
-                                {isStreakExpanded
-                                    ? streakActiveOnly
-                                        ? "Ranked by current active attendance streaks"
-                                        : "Ranked by consecutive-day attendance streaks (min 1 day)"
-                                    : "Click to expand streak rankings and details"}
-                            </p>
-                        </div>
-                    </button>
+                    <div className="flex items-center gap-2.5">
+                        <Flame className="h-5 w-5 text-amber-400 fill-amber-400/90" />
+                        <h2 className="text-sm font-bold uppercase tracking-widest text-white">
+                            {streakActiveOnly ? "Active Streak Leaderboard" : "Streak Leaderboard"}
+                        </h2>
+                    </div>
 
                     <div className="flex flex-wrap items-center gap-2">
-                        <div className="flex items-center gap-2">
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold bg-white/5 border border-white/10 text-gray-300">
-                                <Trophy className="h-3.5 w-3.5 text-amber-400" />
-                                Top: <strong className="text-white font-bold">{topStreakInPeriod}d</strong>
-                            </span>
-                            <button
-                                type="button"
-                                onClick={(e) => {
-                                    e.stopPropagation();
-                                    setStreakActiveOnly((prev) => !prev);
-                                    if (!isStreakExpanded) setIsStreakExpanded(true);
-                                }}
-                                className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer select-none border ${
-                                    streakActiveOnly
-                                        ? "bg-amber-500/20 border-amber-400/50 text-amber-200 shadow-[0_0_8px_rgba(245,158,11,0.22)]"
-                                        : "bg-amber-500/10 border-amber-500/25 text-amber-300 hover:bg-amber-500/15 shadow-[0_0_6px_rgba(245,158,11,0.12)] hover:shadow-[0_0_10px_rgba(245,158,11,0.2)]"
-                                }`}
-                                title={streakActiveOnly ? "Showing active streaks only. Click to show all." : "Click to show only active streaks."}
-                            >
-                                <span className="h-1.5 w-1.5 bg-amber-400 animate-pulse" />
-                                Active: <strong className="font-bold text-white">{activeStreaksCount}</strong>
-                                {streakActiveOnly && (
-                                    <span className="ml-1 bg-amber-400/25 px-1 py-0.2 text-[9px] uppercase tracking-wider text-amber-100 font-bold">
-                                        Active Only ✓
-                                    </span>
-                                )}
-                            </button>
-                        </div>
-
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold bg-white/5 border border-white/10 text-gray-300">
+                            <Trophy className="h-3.5 w-3.5 text-amber-400" />
+                            Top: <strong className="text-white font-bold">{topStreakInPeriod}d</strong>
+                        </span>
                         <button
                             type="button"
-                            onClick={() => setIsStreakExpanded((prev) => !prev)}
-                            className="flex items-center gap-1.5 border border-amber-500/35 bg-amber-500/10 hover:bg-amber-500/20 px-3 py-1.5 text-xs font-bold text-amber-300 transition shadow-[0_0_8px_rgba(245,158,11,0.18)] hover:shadow-[0_0_12px_rgba(245,158,11,0.28)]"
-                            aria-expanded={isStreakExpanded}
+                            onClick={() => setStreakActiveOnly((prev) => !prev)}
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer select-none border ${
+                                streakActiveOnly
+                                    ? "bg-amber-500/20 border-amber-400/50 text-amber-200"
+                                    : "bg-amber-500/10 border-amber-500/25 text-amber-300 hover:bg-amber-500/15"
+                            }`}
+                            title={streakActiveOnly ? "Showing active streaks only. Click to show all." : "Click to show only active streaks."}
                         >
-                            <span>{isStreakExpanded ? "Collapse" : "Expand"}</span>
-                            <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${isStreakExpanded ? "rotate-180" : ""}`} />
+                            <span className="h-1.5 w-1.5 bg-amber-400 animate-pulse" />
+                            Active: <strong className="font-bold text-white">{activeStreaksCount}</strong>
+                            {streakActiveOnly && (
+                                <span className="ml-1 bg-amber-400/25 px-1 py-0.2 text-[9px] uppercase tracking-wider text-amber-100 font-bold">
+                                    Active Only ✓
+                                </span>
+                            )}
                         </button>
                     </div>
                 </div>
 
-                {/* Collapsible Content */}
-                <AnimatePresence initial={false}>
-                    {isStreakExpanded && (
-                        <motion.div
-                            initial={{ opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: "auto" }}
-                            exit={{ opacity: 0, height: 0 }}
-                            transition={{ duration: 0.25, ease: "easeInOut" }}
-                            className="overflow-hidden"
+                {/* Compact Filter Bar */}
+                <div className="mt-4 flex flex-col gap-2 border-t border-white/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex flex-wrap items-center gap-2">
+                        <div className="flex border border-white/10 bg-black/40 p-0.5 text-xs font-semibold">
+                            <button
+                                type="button"
+                                onClick={() => setStreakPeriodType("all")}
+                                className={`px-3 py-1 transition-all ${
+                                    streakPeriodType === "all"
+                                        ? "bg-amber-500/15 text-amber-300 font-bold border border-amber-500/35"
+                                        : "text-gray-400 hover:text-white"
+                                }`}
+                            >
+                                All time
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => setStreakPeriodType("month")}
+                                className={`px-3 py-1 transition-all ${
+                                    streakPeriodType === "month"
+                                        ? "bg-amber-500/15 text-amber-300 font-bold border border-amber-500/35"
+                                        : "text-gray-400 hover:text-white"
+                                }`}
+                            >
+                                Month
+                            </button>
+                        </div>
+
+                        {streakPeriodType === "month" && (
+                            <select
+                                value={streakSelectedMonth}
+                                onChange={(e) => setStreakSelectedMonth(e.target.value)}
+                                className="border border-white/10 bg-black px-3 py-1.5 text-xs font-semibold text-white focus:outline-none"
+                            >
+                                {monthOptions.map((m) => (
+                                    <option key={m} value={m}>
+                                        {monthLabel(m)}
+                                    </option>
+                                ))}
+                            </select>
+                        )}
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                        <label className="relative min-w-0 sm:w-48">
+                            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gray-500" />
+                            <input
+                                type="search"
+                                value={streakSearch}
+                                onChange={(e) => setStreakSearch(e.target.value)}
+                                placeholder="Search streaks..."
+                                className="w-full border border-white/10 bg-black/40 py-1.5 pl-8 pr-3 text-xs text-white placeholder:text-gray-600 focus:border-amber-500/50 focus:outline-none"
+                            />
+                        </label>
+                        <select
+                            value={streakDomainFilter}
+                            onChange={(e) => setStreakDomainFilter(e.target.value)}
+                            className="border border-white/10 bg-black px-2.5 py-1.5 text-xs font-semibold text-gray-300 focus:outline-none"
                         >
-                            <div className="mt-4 border-t border-white/10 pt-4">
-                                {/* Period switcher & info */}
-                                <div className="flex flex-col gap-3 pb-4 border-b border-white/5 sm:flex-row sm:items-center sm:justify-between">
-                                    <p className="text-xs text-gray-400">
-                                        Glowing flame indicates an active streak; faded flame indicates a broken streak.
-                                    </p>
-
-                                    <div className="flex flex-wrap items-center gap-2">
-                                        {/* Period tabs */}
-                                        <div className="flex border border-white/10 bg-black/40 p-0.5 text-xs font-semibold">
-                                            <button
-                                                type="button"
-                                                onClick={() => setStreakPeriodType("all")}
-                                                className={`px-3 py-1.5 transition-all ${
-                                                    streakPeriodType === "all"
-                                                        ? "bg-amber-500/15 text-amber-300 font-bold border border-amber-500/35 shadow-[0_0_8px_rgba(245,158,11,0.18)]"
-                                                        : "text-gray-400 hover:text-white"
-                                                }`}
-                                            >
-                                                All time
-                                            </button>
-                                            <button
-                                                type="button"
-                                                onClick={() => setStreakPeriodType("month")}
-                                                className={`px-3 py-1.5 transition-all ${
-                                                    streakPeriodType === "month"
-                                                        ? "bg-amber-500/15 text-amber-300 font-bold border border-amber-500/35 shadow-[0_0_8px_rgba(245,158,11,0.18)]"
-                                                        : "text-gray-400 hover:text-white"
-                                                }`}
-                                            >
-                                                Month
-                                            </button>
-                                        </div>
-
-                                        {/* Month Selector */}
-                                        {streakPeriodType === "month" && (
-                                            <select
-                                                value={streakSelectedMonth}
-                                                onChange={(e) => setStreakSelectedMonth(e.target.value)}
-                                                className="border border-white/10 bg-black px-3 py-1.5 text-xs font-semibold text-white focus:outline-none"
-                                            >
-                                                {monthOptions.map((m) => (
-                                                    <option key={m} value={m}>
-                                                        {monthLabel(m)}
-                                                    </option>
-                                                ))}
-                                            </select>
-                                        )}
-                                    </div>
-                                </div>
-
-                                {/* Sub-bar: stats pills, search, domain filter & rows dropdown */}
-                                <div className="my-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-                                    <div className="flex flex-wrap items-center gap-2">
-                                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold bg-white/5 border border-white/10 text-gray-300">
-                                            <Trophy className="h-3.5 w-3.5 text-amber-400" />
-                                            Top: <strong className="text-white font-bold">{topStreakInPeriod}d</strong>
-                                        </span>
-                                        <button
-                                            type="button"
-                                            onClick={() => setStreakActiveOnly((prev) => !prev)}
-                                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer select-none border ${
-                                                streakActiveOnly
-                                                    ? "bg-amber-500/20 border-amber-400/50 text-amber-200 shadow-[0_0_8px_rgba(245,158,11,0.22)]"
-                                                    : "bg-amber-500/10 border-amber-500/25 text-amber-300 hover:bg-amber-500/15 shadow-[0_0_6px_rgba(245,158,11,0.12)] hover:shadow-[0_0_10px_rgba(245,158,11,0.2)]"
-                                            }`}
-                                            title={streakActiveOnly ? "Showing active streaks only. Click to show all." : "Click to show only active streaks."}
-                                        >
-                                            <span className="h-1.5 w-1.5 rounded-full bg-amber-400 animate-pulse" />
-                                            Active: <strong className="font-bold text-white">{activeStreaksCount}</strong>
-                                            {streakActiveOnly && (
-                                                <span className="ml-1 rounded bg-amber-400/25 px-1 py-0.2 text-[9px] uppercase tracking-wider text-amber-100 font-bold">
-                                                    Active Only ✓
-                                                </span>
-                                            )}
-                                        </button>
-                                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold bg-white/5 border border-white/10 text-gray-400">
-                                            Lost: <strong className="text-gray-300 font-bold">{lostStreaksCount}</strong>
-                                        </span>
-                                    </div>
-
-                                    <div className="flex flex-wrap items-center gap-2">
-                                        <label className="relative min-w-0 sm:w-44">
-                                            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gray-500" />
-                                            <input
-                                                type="search"
-                                                value={streakSearch}
-                                                onChange={(e) => setStreakSearch(e.target.value)}
-                                                placeholder="Search streaks..."
-                                                className="w-full border border-white/10 bg-black/40 py-1.5 pl-8 pr-3 text-xs text-white placeholder:text-gray-600 focus:border-amber-500/50 focus:outline-none"
-                                            />
-                                        </label>
-                                        <select
-                                            value={streakDomainFilter}
-                                            onChange={(e) => setStreakDomainFilter(e.target.value)}
-                                            className="border border-white/10 bg-black px-2.5 py-1.5 text-xs font-semibold text-gray-300 focus:outline-none"
-                                        >
-                                            <option value="all">All domains</option>
-                                            {streakDomains.map((d) => (
-                                                <option key={d} value={d}>
-                                                    {d}
-                                                </option>
-                                            ))}
-                                        </select>
-
-                                        {/* Rows Dropdown */}
-                                        <label className="flex items-center gap-1.5 border border-white/10 bg-black/40 px-2.5 py-1.5 text-xs text-gray-400">
-                                            <span className="text-[10px] uppercase font-bold tracking-wider text-gray-500">Show</span>
-                                            <select
-                                                value={streakDisplayLimit}
-                                                onChange={(e) => {
-                                                    const val = e.target.value;
-                                                    setStreakDisplayLimit(val === "all" ? "all" : Number(val));
-                                                }}
-                                                className="bg-transparent font-semibold text-white focus:outline-none cursor-pointer"
-                                            >
-                                                <option value={5} className="bg-black text-white">Top 5</option>
-                                                <option value={10} className="bg-black text-white">Top 10</option>
-                                                <option value={25} className="bg-black text-white">Top 25</option>
-                                                <option value="all" className="bg-black text-white">All</option>
-                                            </select>
-                                        </label>
-                                    </div>
-                                </div>
-                            </div>
-                        </motion.div>
-                    )}
-                </AnimatePresence>
+                            <option value="all">All domains</option>
+                            {streakDomains.map((d) => (
+                                <option key={d} value={d}>
+                                    {d}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+                </div>
 
                 {/* Table (always visible: first 3 when collapsed, full list when expanded) */}
                 <div className="mt-4 border-t border-white/10 pt-4">
@@ -1321,94 +1239,45 @@ export default function AttendanceBoardPage() {
                                             </table>
                                         </div>
 
-                                        {/* Table Footer: Pagination info / Show All toggle & Collapse shortcut */}
-                                        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/5 pt-3 text-xs text-gray-400">
-                                            <div>
-                                                Showing <strong className="text-white font-semibold">{displayedStreakEntries.length}</strong> of{" "}
-                                                <strong className="text-white font-semibold">{filteredStreakLeaderboard.length}</strong> members
-                                                {!isStreakExpanded && filteredStreakLeaderboard.length > 3 && (
-                                                    <span className="ml-1 text-gray-500">(Top 3 preview)</span>
-                                                )}
-                                            </div>
+                                        {/* Table Footer: Show more / Show less */}
+                                        {filteredStreakLeaderboard.length > 3 && (
+                                            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/5 pt-3 text-xs text-gray-400">
+                                                <div>
+                                                    Showing <strong className="text-white font-semibold">{displayedStreakEntries.length}</strong> of{" "}
+                                                    <strong className="text-white font-semibold">{filteredStreakLeaderboard.length}</strong>
+                                                </div>
 
-                                            <div className="flex items-center gap-2">
-                                                {!isStreakExpanded && filteredStreakLeaderboard.length > 3 && (
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => setIsStreakExpanded(true)}
-                                                        className="flex items-center gap-1 font-semibold text-amber-400 hover:text-amber-300 transition"
-                                                    >
-                                                        Expand full leaderboard ({filteredStreakLeaderboard.length})
-                                                        <ChevronDown className="h-3.5 w-3.5" />
-                                                    </button>
-                                                )}
-                                                {isStreakExpanded && (
-                                                    <>
-                                                        {streakDisplayLimit !== "all" && filteredStreakLeaderboard.length > streakDisplayLimit && (
-                                                            <button
-                                                                type="button"
-                                                                onClick={() => setStreakDisplayLimit("all")}
-                                                                className="text-xs font-semibold text-amber-400 hover:text-amber-300 transition underline underline-offset-4 hover:drop-shadow-[0_0_6px_rgba(245,158,11,0.25)]"
-                                                            >
-                                                                Show all ({filteredStreakLeaderboard.length})
-                                                            </button>
-                                                        )}
-                                                        {streakDisplayLimit === "all" && filteredStreakLeaderboard.length > 5 && (
-                                                            <button
-                                                                type="button"
-                                                                onClick={() => setStreakDisplayLimit(5)}
-                                                                className="text-xs font-semibold text-gray-400 hover:text-white transition underline underline-offset-4"
-                                                            >
-                                                                Show fewer (Top 5)
-                                                            </button>
-                                                        )}
-
-                                                        <span className="text-gray-600">·</span>
-
-                                                        <button
-                                                            type="button"
-                                                            onClick={() => setIsStreakExpanded(false)}
-                                                            className="inline-flex items-center gap-1 text-xs font-medium text-gray-400 hover:text-amber-300 transition hover:drop-shadow-[0_0_6px_rgba(245,158,11,0.2)]"
-                                                        >
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setIsStreakExpanded((prev) => !prev)}
+                                                    className="inline-flex items-center gap-1 font-semibold text-amber-400 hover:text-amber-300 transition"
+                                                >
+                                                    {isStreakExpanded ? (
+                                                        <>
+                                                            Show less
                                                             <ChevronUp className="h-3.5 w-3.5" />
-                                                            Collapse
-                                                        </button>
-                                                    </>
-                                                )}
+                                                        </>
+                                                    ) : (
+                                                        <>
+                                                            Show more ({filteredStreakLeaderboard.length - 3})
+                                                            <ChevronDown className="h-3.5 w-3.5" />
+                                                        </>
+                                                    )}
+                                                </button>
                                             </div>
-                                        </div>
+                                        )}
                                     </>
                                 )}
                             </div>
             </Card>
 
             <Card className="p-5 sm:p-6">
-                <div className="flex flex-wrap items-center justify-between gap-3 mb-1">
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                     <div className="flex items-center gap-2">
                         <Ghost className="h-4 w-4 text-indigo-400" strokeWidth={1.5} />
                         <h2 className="text-sm font-bold uppercase tracking-widest text-white">Ghost board</h2>
-                        {ghosts.length > 0 && (
-                            <span className="bg-indigo-500/15 px-1.5 py-0.5 text-[10px] font-bold text-indigo-300 border border-indigo-500/25">
-                                {ghosts.length} {ghosts.length === 1 ? "member" : "members"}
-                            </span>
-                        )}
                     </div>
-                    {ghosts.length > 3 && (
-                        <button
-                            type="button"
-                            onClick={() => setIsGhostExpanded((prev) => !prev)}
-                            className="flex items-center gap-1.5 border border-indigo-500/35 bg-indigo-500/10 hover:bg-indigo-500/20 px-3 py-1.5 text-xs font-bold text-indigo-300 transition shadow-[0_0_8px_rgba(99,102,241,0.18)]"
-                            aria-expanded={isGhostExpanded}
-                        >
-                            <span>{isGhostExpanded ? "Collapse" : "Expand"}</span>
-                            <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${isGhostExpanded ? "rotate-180" : ""}`} />
-                        </button>
-                    )}
                 </div>
-                <p className="mb-4 text-xs text-gray-500">
-                    Times the midnight sweep had to check someone out because they walked off without tapping. Nights covered by an
-                    overnight pass don&apos;t count. Showing {selectedMonth === "all" ? "all time" : monthLabel(selectedMonth)}.
-                </p>
                 {loading ? (
                     <div className="space-y-2">
                         {[0, 1, 2].map((i) => (
@@ -1492,24 +1361,21 @@ export default function AttendanceBoardPage() {
                             <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/5 pt-3 text-xs text-gray-400">
                                 <div>
                                     Showing <strong className="text-white font-semibold">{displayedGhosts.length}</strong> of{" "}
-                                    <strong className="text-white font-semibold">{ghosts.length}</strong> members
-                                    {!isGhostExpanded && (
-                                        <span className="ml-1 text-gray-500">(Top 3 preview)</span>
-                                    )}
+                                    <strong className="text-white font-semibold">{ghosts.length}</strong>
                                 </div>
                                 <button
                                     type="button"
                                     onClick={() => setIsGhostExpanded((prev) => !prev)}
-                                    className="flex items-center gap-1 font-semibold text-indigo-400 hover:text-indigo-300 transition"
+                                    className="inline-flex items-center gap-1 font-semibold text-indigo-400 hover:text-indigo-300 transition"
                                 >
                                     {isGhostExpanded ? (
                                         <>
+                                            Show less
                                             <ChevronUp className="h-3.5 w-3.5" />
-                                            Collapse
                                         </>
                                     ) : (
                                         <>
-                                            Expand full board ({ghosts.length})
+                                            Show more ({ghosts.length - 3})
                                             <ChevronDown className="h-3.5 w-3.5" />
                                         </>
                                     )}
@@ -1525,7 +1391,6 @@ export default function AttendanceBoardPage() {
             <Card className="p-5 sm:p-6">
                 <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
                     <h2 className="text-sm font-bold uppercase tracking-widest text-white">All members</h2>
-                    <p className="text-[10px] uppercase tracking-widest text-gray-500">In for: current or latest visit · Hours: selected period</p>
                 </div>
                 <div className="mb-4 flex flex-col gap-2 sm:flex-row">
                     <label className="relative min-w-0 flex-1">

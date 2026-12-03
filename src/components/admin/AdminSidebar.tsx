@@ -46,9 +46,9 @@ const ALL_ROLES: NavRole[] = ["lead", "admin", "member"];
 
 export const ADMIN_NAV_ITEMS: NavItem[] = [
     { label: "Overview", href: "/dashboard", icon: LayoutDashboard, exact: true, roles: ALL_ROLES },
+    { label: "Attendance", href: "/dashboard/attendance", icon: Radio, roles: ALL_ROLES },
     { label: "Tasks", href: "/dashboard/tasks", icon: CheckSquare, roles: ALL_ROLES },
     { label: BAZAAR_NAME, href: "/dashboard/bazaar", icon: Boxes, roles: ALL_ROLES },
-    { label: "Attendance", href: "/dashboard/attendance", icon: Radio, roles: ALL_ROLES },
     { label: "Arena 3D", href: "/dashboard/arena", icon: Box, roles: ALL_ROLES },
     { label: "Timetable", href: "/dashboard/timetable", icon: CalendarClock, roles: ALL_ROLES },
     { label: "Academia", href: "/dashboard/academia", icon: GraduationCap, roles: ALL_ROLES },
