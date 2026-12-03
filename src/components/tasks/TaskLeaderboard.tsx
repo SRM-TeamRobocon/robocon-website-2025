@@ -18,7 +18,7 @@ export function TaskLeaderboard({
 }: TaskLeaderboardProps) {
   const [search, setSearch] = useState("");
   const [domainFilter, setDomainFilter] = useState("all");
-  const [expanded, setExpanded] = useState(false);
+  const [viewMode, setViewMode] = useState<"top3" | "top5" | "all">("top3");
 
   const domains = useMemo(
     () => Array.from(new Set(entries.map((e) => e.domain).filter(Boolean))).sort(),
@@ -47,26 +47,20 @@ export function TaskLeaderboard({
     });
   }, [entries, domainFilter, search]);
 
-  const displayed = expanded ? filtered : filtered.slice(0, 8);
+  const displayed = useMemo(() => {
+    if (viewMode === "all") return filtered;
+    if (viewMode === "top5") return filtered.slice(0, 5);
+    return filtered.slice(0, 3);
+  }, [filtered, viewMode]);
 
   return (
     <section className="border border-white/10 bg-black p-5 sm:p-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-white/10 pb-4 mb-4">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           <Trophy className="w-5 h-5 text-amber-400 shrink-0" />
-          <div>
-            <div className="flex items-center gap-2">
-              <h2 className="text-sm font-bold uppercase tracking-widest text-white">
-                Points Leaderboard
-              </h2>
-              <span className="border border-amber-500/35 bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-300 tabular-nums">
-                {filtered.length} {filtered.length === 1 ? "member" : "members"}
-              </span>
-            </div>
-            <p className="text-xs text-gray-400 mt-0.5">
-              Points are credited only after the assigning lead verifies task completion.
-            </p>
-          </div>
+          <h2 className="text-sm font-bold uppercase tracking-widest text-white">
+            Points Leaderboard
+          </h2>
         </div>
 
         <div className="flex flex-col sm:flex-row gap-2">
@@ -182,29 +176,54 @@ export function TaskLeaderboard({
             </table>
           </div>
 
-          {filtered.length > 8 && (
-            <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-xs text-gray-400">
+          {filtered.length > 3 && (
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-3 text-xs text-gray-400">
               <span>
                 Showing <strong className="text-white tabular-nums">{displayed.length}</strong> of{" "}
-                <strong className="text-white tabular-nums">{filtered.length}</strong> members
+                <strong className="text-white tabular-nums">{filtered.length}</strong>
               </span>
-              <button
-                type="button"
-                onClick={() => setExpanded((prev) => !prev)}
-                className="inline-flex items-center gap-1 font-bold text-amber-300 hover:text-amber-200 transition-colors"
-              >
-                {expanded ? (
-                  <>
-                    <ChevronUp className="w-3.5 h-3.5" />
-                    Show Top 8
-                  </>
-                ) : (
-                  <>
-                    Show All ({filtered.length})
+              <div className="flex items-center gap-3">
+                {viewMode === "top3" && (
+                  <button
+                    type="button"
+                    onClick={() => setViewMode(filtered.length > 5 ? "top5" : "all")}
+                    className="inline-flex items-center gap-1 font-bold text-amber-300 hover:text-amber-200 transition-colors"
+                  >
+                    Show more
                     <ChevronDown className="w-3.5 h-3.5" />
+                  </button>
+                )}
+                {viewMode === "top5" && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setViewMode("all")}
+                      className="inline-flex items-center gap-1 font-bold text-amber-300 hover:text-amber-200 transition-colors"
+                    >
+                      Show all ({filtered.length})
+                      <ChevronDown className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setViewMode("top3")}
+                      className="inline-flex items-center gap-1 text-gray-400 hover:text-white transition-colors"
+                    >
+                      Show less
+                      <ChevronUp className="w-3.5 h-3.5" />
+                    </button>
                   </>
                 )}
-              </button>
+                {viewMode === "all" && (
+                  <button
+                    type="button"
+                    onClick={() => setViewMode("top3")}
+                    className="inline-flex items-center gap-1 font-bold text-amber-300 hover:text-amber-200 transition-colors"
+                  >
+                    Show less
+                    <ChevronUp className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
             </div>
           )}
         </>

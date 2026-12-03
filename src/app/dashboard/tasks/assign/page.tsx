@@ -230,9 +230,18 @@ export default function AssignTasksPage() {
     );
   };
 
-  const selectAllVisibleMembers = () => {
+  const allFilteredSelected =
+    filteredMembers.length > 0 &&
+    filteredMembers.every((m) => selectedAssigneeIds.includes(m.id));
+
+  const toggleSelectAllFiltered = () => {
     const visibleIds = filteredMembers.map((m) => m.id);
-    setSelectedAssigneeIds((prev) => Array.from(new Set([...prev, ...visibleIds])));
+    if (allFilteredSelected) {
+      const visibleSet = new Set(visibleIds);
+      setSelectedAssigneeIds((prev) => prev.filter((id) => !visibleSet.has(id)));
+    } else {
+      setSelectedAssigneeIds((prev) => Array.from(new Set([...prev, ...visibleIds])));
+    }
   };
 
   const handleCreateTask = async (e: React.FormEvent) => {
@@ -596,14 +605,22 @@ export default function AssignTasksPage() {
                   <label className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
                     Assign To * ({selectedAssigneeIds.length} selected)
                   </label>
-                  <div className="flex items-center gap-2 text-[11px]">
-                    <button
-                      type="button"
-                      onClick={selectAllVisibleMembers}
-                      className="text-sky-400 hover:underline font-bold"
-                    >
-                      Select visible
-                    </button>
+                  <div className="flex items-center gap-3 text-[11px]">
+                    {filteredMembers.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={toggleSelectAllFiltered}
+                        className="text-sky-400 hover:underline font-bold"
+                      >
+                        {allFilteredSelected
+                          ? memberDomainFilter === "all"
+                            ? "Deselect all"
+                            : `Deselect all (${memberDomainFilter})`
+                          : memberDomainFilter === "all"
+                            ? "Select all"
+                            : `Select all (${memberDomainFilter})`}
+                      </button>
+                    )}
                     {selectedAssigneeIds.length > 0 && (
                       <button
                         type="button"
@@ -615,6 +632,26 @@ export default function AssignTasksPage() {
                     )}
                   </div>
                 </div>
+
+                {/* Quick domain pills for one-click domain filtering & Select All */}
+                {domains.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {["all", ...domains].map((d) => (
+                      <button
+                        key={d}
+                        type="button"
+                        onClick={() => setMemberDomainFilter(d)}
+                        className={`border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider transition-colors ${
+                          memberDomainFilter === d
+                            ? "border-red bg-red/20 text-white"
+                            : "border-white/10 bg-black text-gray-400 hover:text-white hover:border-white/25"
+                        }`}
+                      >
+                        {d === "all" ? "All Domains" : d}
+                      </button>
+                    ))}
+                  </div>
+                )}
 
                 <div className="flex flex-col sm:flex-row gap-2">
                   <label className="relative flex-1">

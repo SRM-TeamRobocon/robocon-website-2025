@@ -32,22 +32,9 @@ export function TasksNav({
     <div className="mb-6 space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
         <div>
-          <div className="flex items-center gap-2.5">
-            <span className="w-2.5 h-2.5 bg-red inline-block shrink-0" />
-            <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight uppercase">
-              Tasks
-            </h1>
-            {isLeadOrAdmin && (
-              <span className="border border-red/40 bg-red/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-red">
-                {role === "lead" || role === "admin" ? "Team Lead" : "Task Assigner"}
-              </span>
-            )}
-          </div>
-          <p className="text-xs text-gray-400 mt-1">
-            {isLeadOrAdmin
-              ? "Track assigned work in your inbox, assign points tasks, and verify member submissions."
-              : "View assigned tasks, post progress updates, submit completions, and earn verified points."}
-          </p>
+          <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight uppercase">
+            Tasks
+          </h1>
         </div>
 
         {onRefresh && (
