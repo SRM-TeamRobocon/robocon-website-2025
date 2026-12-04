@@ -79,7 +79,7 @@ export const SPONSORS_DATA: Sponsor[] = [
   {
     id: "solidspace",
     name: "Solidspace",
-    logo: "/sponsors/Solidspace.png",
+    logo: "/sponsors/solidspace-v2.png",
     domain: "Rapid Prototyping & Additive Manufacturing",
     description: "Enables fast mechanical iteration through precision 3D printing and custom bracket manufacturing during competition development cycles.",
     website: "https://solidspace.in/",

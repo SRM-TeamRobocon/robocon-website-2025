@@ -47,6 +47,7 @@ export default function SponsorCarousel() {
                 alt={sponsor}
                 height={150}
                 width={150}
+                unoptimized
               ></Image>
             </SwiperSlide>
           );
