@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { ContentField } from "@/lib/content-resources";
 import { GraduationCap, Search } from "lucide-react";
+import { ListRowsSkeleton } from "@/components/ui/RoboconSkeleton";
 import {
   IMAGE_URL_FIELDS,
   uploadTarget,
@@ -237,7 +238,9 @@ export default function AdminMentorManager() {
           </div>
           <div className="max-h-[70vh] divide-y divide-white/10 overflow-y-auto">
             {loading ? (
-              <div className="p-5 text-gray-400">Loading...</div>
+              <div className="p-4">
+                <ListRowsSkeleton rows={4} />
+              </div>
             ) : filteredRows.length === 0 ? (
               <div className="p-5 text-gray-400">{rows.length === 0 ? "No mentors yet." : "No matches."}</div>
             ) : (

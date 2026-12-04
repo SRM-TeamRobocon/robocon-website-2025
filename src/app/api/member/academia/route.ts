@@ -1,4 +1,25 @@
 import { NextResponse } from "next/server";
+
+export const dynamic = "force-dynamic";
+
+// ACADEMIA FEATURE DISABLED (preserved for future)
+const disabledResponse = () =>
+    NextResponse.json({ success: false, error: "Academia feature is disabled." }, { status: 410 });
+
+export async function POST() {
+    return disabledResponse();
+}
+
+export async function GET() {
+    return disabledResponse();
+}
+
+export async function DELETE() {
+    return disabledResponse();
+}
+
+/*
+import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { getSession, requireRole } from "@/lib/session";
 
@@ -109,3 +130,4 @@ export async function DELETE() {
 
     return clearAccessCookie(NextResponse.json({ success: true }), memberAccountId);
 }
+*/

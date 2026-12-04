@@ -1,6 +1,6 @@
 import Link from "next/link";
-import Image from "next/image";
 import { ImageOff, Pencil } from "lucide-react";
+import PixelRevealImage from "@/components/ui/PixelRevealImage";
 import { formatDate } from "@/lib/utils";
 import type { BlogVisibility } from "@/lib/blog";
 
@@ -26,10 +26,13 @@ export default function BlogCard({ href, title, excerpt, coverImageUrl, authorNa
             >
                 <div className="relative flex aspect-video w-full items-center justify-center overflow-hidden bg-white/5">
                     {coverImageUrl ? (
-                        <Image
+                        <PixelRevealImage
                             src={coverImageUrl}
                             alt={title}
                             fill
+                            cols={10}
+                            rows={6}
+                            wrapperClassName="w-full h-full"
                             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                             className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                             unoptimized={!/^https:\/\/[^/]+\.supabase\.co\//.test(coverImageUrl)}

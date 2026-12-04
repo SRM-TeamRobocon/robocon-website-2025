@@ -5,6 +5,7 @@ import { AnimatePresence, motion, type PanInfo } from "framer-motion";
 import Image from "next/image";
 import { X, ChevronLeft, ChevronRight, Play, Pause } from "lucide-react";
 import { cn } from "@/lib/utils";
+import PixelRevealImage from "@/components/ui/PixelRevealImage";
 import type { GalleryPhoto } from "@/components/ui/expandable-gallery";
 
 const AUTOPLAY_INTERVAL_MS = 3500;
@@ -200,11 +201,14 @@ export default function Player({
             onDragEnd={handleDragEnd}
             className="relative h-[62vh] w-full max-w-4xl md:h-[70vh]"
           >
-            <Image
+            <PixelRevealImage
               src={photo.src}
               alt={photo.alt}
               fill
               sizes="100vw"
+              cols={10}
+              rows={8}
+              wrapperClassName="w-full h-full"
               className="pointer-events-none object-contain select-none"
               priority
             />
@@ -246,7 +250,16 @@ export default function Player({
                 i === index ? "border-red" : "border-transparent"
               )}
             >
-              <Image src={p.src} alt={p.alt} fill className="object-cover" sizes="48px" />
+              <PixelRevealImage
+                src={p.src}
+                alt={p.alt}
+                fill
+                cols={4}
+                rows={4}
+                wrapperClassName="w-full h-full"
+                className="object-cover"
+                sizes="48px"
+              />
             </motion.button>
           ))}
         </div>

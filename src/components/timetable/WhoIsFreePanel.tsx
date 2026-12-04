@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Search, Users, X } from "lucide-react";
+import { ListRowsSkeleton } from "@/components/ui/RoboconSkeleton";
 import {
     DAYS,
     TIME_SLOTS,
@@ -279,7 +280,9 @@ export default function WhoIsFreePanel({ onClose }: { onClose: () => void }) {
             </div>
 
             {loading ? (
-                <div className="p-8 text-center text-sm text-gray-500">Loading...</div>
+                <div className="p-4">
+                    <ListRowsSkeleton rows={3} />
+                </div>
             ) : endMin <= startMin ? (
                 <p className="p-6 text-center text-sm text-gray-500">Pick a &quot;To&quot; time after the &quot;From&quot; time.</p>
             ) : overlappingSlots.length === 0 ? (

@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Link from "next/link";
+import { AuthCardSkeleton } from "@/components/ui/RoboconSkeleton";
 
 function FailedContent() {
     const searchParams = useSearchParams();
@@ -109,13 +110,7 @@ function FailedContent() {
 
 export default function PaymentFailedPage() {
     return (
-        <Suspense
-            fallback={
-                <div className="min-h-screen flex items-center justify-center bg-black">
-                    <div className="w-8 h-8 border-2 border-red-500 border-t-transparent rounded-full animate-spin" />
-                </div>
-            }
-        >
+        <Suspense fallback={<AuthCardSkeleton />}>
             <FailedContent />
         </Suspense>
     );

@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { X, Plus, Trash2, Edit2, Check } from "lucide-react";
 import toast from "react-hot-toast";
 import { BazaarCategory } from "@/lib/bazaar/types";
+import { ListRowsSkeleton } from "@/components/ui/RoboconSkeleton";
 
 interface ManageCategoriesModalProps {
   onClose: () => void;
@@ -146,7 +147,9 @@ export function ManageCategoriesModal({ onClose, onChanged }: ManageCategoriesMo
         {/* Categories List */}
         <div className="border border-white/10 divide-y divide-white/5 max-h-64 overflow-y-auto">
           {loading ? (
-            <div className="p-4 text-center text-xs text-gray-500">Loading categories...</div>
+            <div className="p-3">
+              <ListRowsSkeleton rows={3} />
+            </div>
           ) : categories.length === 0 ? (
             <div className="p-4 text-center text-xs text-gray-500">No categories created yet.</div>
           ) : (

@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { Html5QrcodeScanner, Html5QrcodeScanType, Html5QrcodeSupportedFormats } from "html5-qrcode";
 import toast from "react-hot-toast";
 import { useRequireRole } from "@/hooks/use-require-role";
+import { ScannerSkeleton } from "@/components/ui/RoboconSkeleton";
 
 const SESSIONS = [
     { key: "day1Morning", label: "Day 1 - Morning" },
@@ -161,7 +162,7 @@ function ScannerComponent() {
 
     const currentSessionLabel = SESSIONS.find(s => s.key === session)?.label ?? session;
 
-    if (!ready) return null;
+    if (!ready) return <ScannerSkeleton />;
 
     return (
         <div className="max-w-3xl mx-auto space-y-8 pt-4 md:pt-8 px-4">
@@ -390,12 +391,7 @@ function ScannerComponent() {
 
 export default function ScannerPage() {
     return (
-        <Suspense fallback={
-            <div className="min-h-[400px] flex flex-col items-center justify-center text-white gap-4">
-                <div className="w-12 h-12 border-4 border-blue-500/30 border-t-blue-500 rounded-full animate-spin"></div>
-                <p className="font-bold text-gray-400">Loading Scanner...</p>
-            </div>
-        }>
+        <Suspense fallback={<ScannerSkeleton />}>
             <ScannerComponent />
         </Suspense>
     );

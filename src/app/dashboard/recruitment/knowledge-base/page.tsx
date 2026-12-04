@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import { BookOpen, Upload, Trash2, FileText } from "lucide-react";
 import { useRoleGate } from "@/hooks/use-require-role";
+import { ListRowsSkeleton } from "@/components/ui/RoboconSkeleton";
 
 type KbDocument = {
     id: string;
@@ -71,7 +72,7 @@ export default function KnowledgeBasePage() {
         }
     };
 
-    if (!ready) return null;
+    if (!ready) return <ListRowsSkeleton rows={5} />;
 
     return (
         <div className="space-y-6">
@@ -118,7 +119,7 @@ export default function KnowledgeBasePage() {
             </label>
 
             {loading ? (
-                <div className="p-8 text-center text-gray-500 text-sm">Loading...</div>
+                <ListRowsSkeleton rows={4} />
             ) : documents.length === 0 ? (
                 <div className="border border-white/10 bg-black p-8 text-center text-sm text-gray-500">
                     No files uploaded yet.

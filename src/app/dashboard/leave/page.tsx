@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { CalendarOff } from "lucide-react";
 import { useRequireRole } from "@/hooks/use-require-role";
+import { FormSkeleton, TableSkeleton } from "@/components/ui/RoboconSkeleton";
 
 interface LeaveRequest {
     id: string;
@@ -87,7 +88,7 @@ export default function LeaveRequestPage() {
         }
     };
 
-    if (!ready) return null;
+    if (!ready) return <FormSkeleton fields={4} />;
 
     return (
         <div className="space-y-6">
@@ -185,7 +186,7 @@ export default function LeaveRequestPage() {
 
             <div className="border border-white/10 bg-black backdrop-blur-xl">
                 {loading ? (
-                    <div className="p-8 text-center text-gray-500 text-sm">Loading...</div>
+                    <TableSkeleton rows={4} cols={5} />
                 ) : rows.length === 0 ? (
                     <div className="p-8 text-center text-gray-500 text-sm">No leave requests yet.</div>
                 ) : (

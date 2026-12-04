@@ -8,6 +8,7 @@ import { PenSquare, ArrowLeft } from "lucide-react";
 import { useRequireRole } from "@/hooks/use-require-role";
 import BlogEditor, { type BlogDraft } from "@/components/blog/BlogEditor";
 import type { BlogBlock, BlogStatus, BlogVisibility } from "@/lib/blog";
+import { FormSkeleton } from "@/components/ui/RoboconSkeleton";
 
 export default function EditBlogPage() {
     const ready = useRequireRole(["member", "lead", "admin"]);
@@ -82,7 +83,7 @@ export default function EditBlogPage() {
         }
     };
 
-    if (!ready || loading) return null;
+    if (!ready || loading) return <FormSkeleton fields={5} />;
     if (!draft) return null;
 
     return (

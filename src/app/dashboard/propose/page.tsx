@@ -9,6 +9,7 @@ import AdminGalleryManager from "@/components/admin/AdminGalleryManager";
 import { CONTENT_RESOURCES, type ContentResource } from "@/lib/content-resources";
 import { useRequireRole } from "@/hooks/use-require-role";
 import { Thumb, findImageField } from "@/components/ContentImageFields";
+import { FormSkeleton, ListRowsSkeleton } from "@/components/ui/RoboconSkeleton";
 
 const PROPOSABLE: { key: ContentResource; label: string }[] = [
     { key: "projects", label: "Projects" },
@@ -68,7 +69,7 @@ export default function ProposeContentPage() {
         }
     };
 
-    if (!ready) return null;
+    if (!ready) return <FormSkeleton fields={5} />;
 
     const tabs = (
         <div className="flex flex-wrap gap-2">
@@ -164,7 +165,9 @@ export default function ProposeContentPage() {
 
             <div className="border border-white/10 bg-black backdrop-blur-xl">
                 {loading ? (
-                    <div className="p-8 text-center text-gray-500 text-sm">Loading...</div>
+                    <div className="p-4">
+                        <ListRowsSkeleton rows={4} />
+                    </div>
                 ) : rows.length === 0 ? (
                     <div className="p-8 text-center text-gray-500 text-sm">No {config.pluralLabel.toLowerCase()} yet.</div>
                 ) : (

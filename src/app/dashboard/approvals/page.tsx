@@ -7,6 +7,8 @@ import { ClipboardCheck, UserCheck, Check, X, Newspaper, EyeOff, Trash2, Pencil,
 import { useRequireRole } from "@/hooks/use-require-role";
 import { getContentResource } from "@/lib/content-resources";
 import { Thumb, findImageField } from "@/components/ContentImageFields";
+import PixelRevealImage from "@/components/ui/PixelRevealImage";
+import { ListRowsSkeleton, TableSkeleton } from "@/components/ui/RoboconSkeleton";
 import type { BlogBlock, BlogVisibility } from "@/lib/blog";
 
 interface PendingMember {
@@ -173,7 +175,7 @@ function MembersTab() {
         }
     };
 
-    if (loading) return <div className="p-8 text-center text-gray-500 text-sm">Loading...</div>;
+    if (loading) return <ListRowsSkeleton rows={4} />;
 
     return (
         <div className="space-y-8">
@@ -354,7 +356,7 @@ function ContentTab() {
         }
     };
 
-    if (loading) return <div className="p-8 text-center text-gray-500 text-sm">Loading...</div>;
+    if (loading) return <ListRowsSkeleton rows={4} />;
 
     return (
         <div className="border border-white/10 bg-black">
@@ -469,7 +471,7 @@ function LeaveTab() {
         }
     };
 
-    if (loading) return <div className="p-8 text-center text-gray-500 text-sm">Loading...</div>;
+    if (loading) return <ListRowsSkeleton rows={4} />;
 
     return (
         <div className="border border-white/10 bg-black">
@@ -609,7 +611,9 @@ function BlogsTab() {
             {tabs}
             <div className="border border-white/10 bg-black">
                 {loading ? (
-                    <div className="p-8 text-center text-gray-500 text-sm">Loading...</div>
+                    <div className="p-4">
+                        <ListRowsSkeleton rows={4} />
+                    </div>
                 ) : rows.length === 0 ? (
                     <div className="p-8 text-center text-gray-500 text-sm">
                         {view === "pending" ? "Nothing pending." : "No live blogs."}
@@ -688,8 +692,7 @@ function BlogsTab() {
                                             if (block.type === "heading") return <p key={i} className="font-bold text-white">{block.text}</p>;
                                             if (block.type === "paragraph") return <p key={i} className="whitespace-pre-wrap break-words">{block.text}</p>;
                                             if (block.type === "image")
-                                                // eslint-disable-next-line @next/next/no-img-element
-                                                return <img key={i} src={block.url} alt={block.caption || ""} className="max-h-64 border border-white/10 object-cover" />;
+                                                return <PixelRevealImage key={i} nativeImg src={block.url} alt={block.caption || ""} cols={8} rows={6} wrapperClassName="max-h-64 border border-white/10" className="max-h-64 object-cover" />;
                                             return null;
                                         })}
                                     </div>
@@ -742,7 +745,7 @@ function ApprovalHistoryTab() {
         load();
     }, [load]);
 
-    if (loading) return <div className="p-8 text-center text-gray-500 text-sm">Loading history...</div>;
+    if (loading) return <TableSkeleton rows={5} cols={4} />;
 
     return (
         <div className="border border-white/10 bg-black">
@@ -803,7 +806,7 @@ export default function ApprovalsPage() {
     const ready = useRequireRole(["lead", "admin"]);
     const [tab, setTab] = useState<"members" | "content" | "blogs" | "leave" | "history">("members");
 
-    if (!ready) return null;
+    if (!ready) return <TableSkeleton rows={6} cols={4} />;
 
     return (
         <div className="space-y-6">

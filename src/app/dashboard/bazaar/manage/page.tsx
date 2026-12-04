@@ -18,6 +18,7 @@ import { AddItemModal } from "@/components/bazaar/AddItemModal";
 import { RequestActionModal, RequestActionType } from "@/components/bazaar/RequestActionModal";
 import { formatDate } from "@/lib/bazaar/dates";
 import { BazaarRequest } from "@/lib/bazaar/types";
+import { SkeletonBox } from "@/components/ui/RoboconSkeleton";
 
 interface StatsData {
   stats: {
@@ -73,7 +74,10 @@ export default function BazaarManageOverviewPage() {
       {loading || !stats ? (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
           {[...Array(5)].map((_, i) => (
-            <div key={i} className="h-24 bg-black border border-white/10 animate-pulse" />
+            <div key={i} className="robocon-hud-box robocon-hud-scan h-24 p-4 space-y-3">
+              <SkeletonBox accent={i === 0} className="h-3 w-16" />
+              <SkeletonBox className="h-7 w-12" />
+            </div>
           ))}
         </div>
       ) : (
