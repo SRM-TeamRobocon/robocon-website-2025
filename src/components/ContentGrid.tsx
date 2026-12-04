@@ -1,9 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Image from "next/image";
 import { Search } from "lucide-react";
 import ContentModal from "./ContentModal";
+import PixelRevealImage from "@/components/ui/PixelRevealImage";
 
 export interface ContentCardItem {
   key: string;
@@ -16,25 +16,18 @@ export interface ContentCardItem {
 }
 
 function ContentImage({ src, alt }: { src: string; alt: string }) {
-  const [failed, setFailed] = useState(false);
-
-  if (failed) {
-    return (
-      <div className="absolute inset-0 flex items-center justify-center bg-white/5 px-6 text-center text-sm text-white/60">
-        Sorry, couldn’t load this image.
-      </div>
-    );
-  }
-
   return (
-    <Image
+    <PixelRevealImage
       src={src}
       alt={alt}
       fill
       unoptimized
+      cols={10}
+      rows={6}
+      wrapperClassName="w-full h-full"
       sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
       className="object-cover transition duration-300 group-hover:scale-105"
-      onError={() => setFailed(true)}
+      errorLabel="Sorry, couldn’t load this image."
     />
   );
 }

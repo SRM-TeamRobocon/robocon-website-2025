@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import PasswordToggle from "@/components/PasswordToggle";
 import AuthNav from "@/components/AuthNav";
+import { AuthCardSkeleton } from "@/components/ui/RoboconSkeleton";
 
 function RecruitLoginInner() {
     const router = useRouter();
@@ -197,7 +198,7 @@ function RecruitLoginInner() {
 
 export default function RecruitLoginPage() {
     return (
-        <Suspense fallback={<div className="min-h-[100dvh] bg-white" />}>
+        <Suspense fallback={<AuthCardSkeleton />}>
             <RecruitLoginInner />
         </Suspense>
     );

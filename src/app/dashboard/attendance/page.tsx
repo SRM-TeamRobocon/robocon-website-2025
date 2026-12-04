@@ -25,6 +25,7 @@ import {
     type GhostStat,
 } from "@/lib/attendance";
 import { createPublicSupabaseClient } from "@/lib/supabase/public";
+import { ListRowsSkeleton, SkeletonBox } from "@/components/ui/RoboconSkeleton";
 
 const REFRESH_MS = 30_000;
 
@@ -868,7 +869,7 @@ export default function AttendanceBoardPage() {
                         {loading ? (
                             <div className="space-y-2">
                                 {[0, 1, 2].map((i) => (
-                                    <div key={i} className="h-12 animate-pulse bg-white/5" />
+                                    <SkeletonBox key={i} className="h-12 w-full" />
                                 ))}
                             </div>
                         ) : liveIn.length === 0 ? (
@@ -928,7 +929,7 @@ export default function AttendanceBoardPage() {
                     {loading ? (
                         <div className="space-y-2">
                             {[0, 1, 2].map((i) => (
-                                <div key={i} className="h-8 animate-pulse bg-white/5" />
+                                <SkeletonBox key={i} className="h-8 w-full" />
                             ))}
                         </div>
                     ) : domainTotals.length === 0 ? (
@@ -1068,11 +1069,7 @@ export default function AttendanceBoardPage() {
                 {/* Table (always visible: first 3 when collapsed, full list when expanded) */}
                 <div className="mt-4 border-t border-white/10 pt-4">
                     {loading ? (
-                                    <div className="space-y-2">
-                                        {[0, 1, 2, 3].map((i) => (
-                                            <div key={i} className="h-10 animate-pulse bg-white/5" />
-                                        ))}
-                                    </div>
+                                    <ListRowsSkeleton rows={4} />
                                 ) : filteredStreakLeaderboard.length === 0 ? (
                                     <p className="py-6 text-center text-sm text-gray-500">
                                         {streakActiveOnly
@@ -1279,11 +1276,7 @@ export default function AttendanceBoardPage() {
                     </div>
                 </div>
                 {loading ? (
-                    <div className="space-y-2">
-                        {[0, 1, 2].map((i) => (
-                            <div key={i} className="h-10 animate-pulse bg-white/5" />
-                        ))}
-                    </div>
+                    <ListRowsSkeleton rows={3} />
                 ) : ghosts.length === 0 ? (
                     <p className="text-sm text-gray-500">Nobody&apos;s ghosted yet. Clean record.</p>
                 ) : (
@@ -1422,11 +1415,7 @@ export default function AttendanceBoardPage() {
                     </label>
                 </div>
                 {loading ? (
-                    <div className="space-y-2">
-                        {[0, 1, 2, 3].map((i) => (
-                            <div key={i} className="h-10 animate-pulse bg-white/5" />
-                        ))}
-                    </div>
+                    <ListRowsSkeleton rows={4} />
                 ) : leaderboard.length === 0 ? (
                     <p className="text-sm text-gray-500">No attendance recorded yet. Taps will show up here.</p>
                 ) : filteredLeaderboard.length === 0 ? (

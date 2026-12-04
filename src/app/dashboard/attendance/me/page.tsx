@@ -5,6 +5,7 @@ import Link from "next/link";
 import toast from "react-hot-toast";
 import { CreditCard, ArrowLeft, Moon } from "lucide-react";
 import { formatDuration, type AttendanceSession } from "@/lib/attendance";
+import { ListRowsSkeleton, SkeletonBox } from "@/components/ui/RoboconSkeleton";
 
 const PAIRING_POLL_MS = 2000;
 const PAIRING_WINDOW_S = 60;
@@ -169,7 +170,7 @@ export default function MyAttendancePage() {
                 </h2>
 
                 {loading ? (
-                    <div className="h-10 w-48 animate-pulse bg-white/5" />
+                    <SkeletonBox className="h-10 w-48" />
                 ) : pairing ? (
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                         <div>
@@ -205,7 +206,7 @@ export default function MyAttendancePage() {
                 </h2>
 
                 {loading ? (
-                    <div className="h-10 w-56 animate-pulse bg-white/5" />
+                    <SkeletonBox className="h-10 w-56" />
                 ) : overnight ? (
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                         <div className="min-w-0">
@@ -253,11 +254,7 @@ export default function MyAttendancePage() {
             <Card className="p-5 sm:p-6">
                 <h2 className="mb-4 text-sm font-bold uppercase tracking-widest text-white">Recent sessions</h2>
                 {loading ? (
-                    <div className="space-y-2">
-                        {[0, 1, 2].map((i) => (
-                            <div key={i} className="h-10 animate-pulse bg-white/5" />
-                        ))}
-                    </div>
+                    <ListRowsSkeleton rows={3} />
                 ) : sessions.length === 0 ? (
                     <p className="text-sm text-gray-500">No sessions recorded yet.</p>
                 ) : (

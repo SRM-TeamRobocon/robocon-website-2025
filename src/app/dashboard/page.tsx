@@ -16,12 +16,13 @@ import {
     CalendarDays,
     Radio,
     Package,
-    GraduationCap,
+    // GraduationCap, // Academia feature disabled (preserved for future)
     Wallet,
     Box,
     CheckSquare,
 } from "lucide-react";
 import { displayNameForUsername } from "@/lib/admin-users";
+import { SkeletonBox } from "@/components/ui/RoboconSkeleton";
 
 type Role = "lead" | "admin" | "member";
 
@@ -81,6 +82,7 @@ const CALENDAR_ACTION: QuickAction = {
     textClass: "group-hover:text-red",
 };
 
+/* ACADEMIA FEATURE DISABLED (preserved for future)
 const ACADEMIA_ACTION: QuickAction = {
     href: "/dashboard/academia",
     title: "Academia",
@@ -92,6 +94,7 @@ const ACADEMIA_ACTION: QuickAction = {
     iconClass: "text-violet-400",
     textClass: "group-hover:text-violet-400",
 };
+*/
 
 const SPLITS_ACTION: QuickAction = {
     href: "/dashboard/splits",
@@ -260,7 +263,7 @@ function StatGrid({ cards, loading }: { cards: StatCard[]; loading: boolean }) {
                         </span>
                         <div className={`mt-3 text-2xl font-black sm:text-3xl ${card.tone}`}>
                             {loading ? (
-                                <span className="inline-block h-7 w-10 animate-pulse bg-white/5 align-middle" />
+                                <SkeletonBox className="inline-block h-7 w-12 align-middle" />
                             ) : (
                                 card.value
                             )}
@@ -432,10 +435,10 @@ export default function AdminDashboard() {
                     {[0, 1, 2, 3].map((i) => (
                         <div
                             key={i}
-                            className="relative border border-white/10 bg-black p-4 sm:p-5"
+                            className="robocon-hud-box robocon-hud-scan p-4 sm:p-5 space-y-3"
                         >
-                            <div className="h-3 w-20 animate-pulse bg-white/5" />
-                            <div className="mt-4 h-7 w-10 animate-pulse bg-white/5" />
+                            <SkeletonBox accent={i === 0} className="h-3 w-20" />
+                            <SkeletonBox className="h-7 w-12" />
                         </div>
                     ))}
                 </div>
@@ -443,8 +446,13 @@ export default function AdminDashboard() {
                     {[0, 1, 2, 3].map((i) => (
                         <div
                             key={i}
-                            className="relative h-52 animate-pulse border border-white/10 bg-black"
-                        />
+                            className="robocon-hud-box robocon-hud-scan h-52 p-5 space-y-4"
+                        >
+                            <SkeletonBox accent={i === 0} className="h-4 w-24" />
+                            <SkeletonBox className="h-6 w-2/3" />
+                            <SkeletonBox className="h-3 w-full" />
+                            <SkeletonBox className="h-3 w-4/5" />
+                        </div>
                     ))}
                 </div>
                 {!loading && !role && (
@@ -474,7 +482,7 @@ export default function AdminDashboard() {
             <div className="space-y-8">
                 {header}
                 {/* <StatGrid cards={cards} loading={loading} /> */}
-                <ActionGrid actions={[TASKS_ACTION, ATTENDANCE_ACTION, ARENA_ACTION, BAZAAR_ACTION, SPLITS_ACTION, TIMETABLE_ACTION, ACADEMIA_ACTION, BLOG_ACTION, RECRUITMENTS_ACTION, PROFILE_ACTION, PROPOSE_ACTION, SUBMISSIONS_ACTION, CALENDAR_ACTION]} />
+                <ActionGrid actions={[TASKS_ACTION, ATTENDANCE_ACTION, ARENA_ACTION, BAZAAR_ACTION, SPLITS_ACTION, TIMETABLE_ACTION, /* ACADEMIA_ACTION, */ BLOG_ACTION, RECRUITMENTS_ACTION, PROFILE_ACTION, PROPOSE_ACTION, SUBMISSIONS_ACTION, CALENDAR_ACTION]} />
             </div>
         );
     }
@@ -489,8 +497,8 @@ export default function AdminDashboard() {
 
     const staffActions =
         role === "lead" || role === "admin"
-            ? [TASKS_ACTION, ATTENDANCE_ACTION, ARENA_ACTION, BAZAAR_ACTION, SPLITS_ACTION, TIMETABLE_ACTION, ACADEMIA_ACTION, CONTENT_ACTION, APPROVALS_ACTION, BLOG_ACTION, RECRUITMENTS_ACTION, CALENDAR_ACTION]
-            : [TASKS_ACTION, ATTENDANCE_ACTION, ARENA_ACTION, BAZAAR_ACTION, SPLITS_ACTION, TIMETABLE_ACTION, ACADEMIA_ACTION, CONTENT_ACTION, BLOG_ACTION, RECRUITMENTS_ACTION, CALENDAR_ACTION];
+            ? [TASKS_ACTION, ATTENDANCE_ACTION, ARENA_ACTION, BAZAAR_ACTION, SPLITS_ACTION, TIMETABLE_ACTION, /* ACADEMIA_ACTION, */ CONTENT_ACTION, APPROVALS_ACTION, BLOG_ACTION, RECRUITMENTS_ACTION, CALENDAR_ACTION]
+            : [TASKS_ACTION, ATTENDANCE_ACTION, ARENA_ACTION, BAZAAR_ACTION, SPLITS_ACTION, TIMETABLE_ACTION, /* ACADEMIA_ACTION, */ CONTENT_ACTION, BLOG_ACTION, RECRUITMENTS_ACTION, CALENDAR_ACTION];
 
     return (
         <div className="space-y-8">

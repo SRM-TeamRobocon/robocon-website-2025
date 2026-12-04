@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { allocateShares, createSplitSchema, formatRupees, parseRupees, canDeleteSplit, type SplitActor, type TeamSplit, type SplitMember } from "@/lib/team-splits";
 import { splitRequest } from "@/lib/team-splits-client";
+import { FormSkeleton, ListRowsSkeleton } from "@/components/ui/RoboconSkeleton";
 
 const inputClass = "mt-1 w-full border border-white/20 bg-black px-3 py-2 text-white outline-none focus:border-red disabled:opacity-50";
 export default function SplitForm({ editId }: { editId?: string }) {
@@ -66,7 +67,7 @@ export default function SplitForm({ editId }: { editId?: string }) {
       router.push(`/dashboard/splits/${result.id}`);
     } catch (err) { setError(err instanceof Error ? err.message : "Could not create split."); setBusy(false); }
   }
-  if (editId && loading) return <p role="status">Loading split?</p>;
+  if (editId && loading) return <FormSkeleton fields={6} />;
   if (editId && loadError) return <p role="alert" className="text-red-300">{loadError}</p>;
   return <div className="max-w-3xl space-y-6">
     <Link href="/dashboard/splits" className="text-sm text-gray-400 hover:text-white">← Team Splits</Link>
@@ -90,7 +91,7 @@ export default function SplitForm({ editId }: { editId?: string }) {
           <div className="flex items-center justify-between gap-3"><h2 className="font-bold text-white">Participants ({participants.length}/100)</h2><button type="button" onClick={() => setSelected({})} className="text-xs text-gray-400 hover:text-white">Clear</button></div>
           <div className="grid gap-3 sm:grid-cols-2"><label className="mt-3 block text-sm text-gray-300">Find members<input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search by name" className={inputClass} /></label><label className="mt-3 block text-sm text-gray-300">Domain<select value={domain} onChange={e => setDomain(e.target.value)} className={inputClass}><option value="">All domains</option>{domains.map(item => <option key={item} value={item}>{item}</option>)}</select></label></div>
           {actorMemberId && <button type="button" onClick={() => setSelected(current => ({ ...current, [actorMemberId]: current[actorMemberId] ?? "" }))} className="mt-3 text-xs text-white underline">Include my share</button>}
-          {loading ? <p role="status" className="py-4 text-sm text-gray-400">Loading members…</p> : loadError ? <div role="alert" className="py-4 text-sm text-red-300">{loadError}<button type="button" onClick={() => { setLoading(true); setLoadError(""); setAttempt(a => a + 1); }} className="ml-3 underline">Retry</button></div> : <>
+          {loading ? <div className="py-3"><ListRowsSkeleton rows={3} /></div> : loadError ? <div role="alert" className="py-4 text-sm text-red-300">{loadError}<button type="button" onClick={() => { setLoading(true); setLoadError(""); setAttempt(a => a + 1); }} className="ml-3 underline">Retry</button></div> : <>
             <button type="button" onClick={() => setSelected(current => { const next = { ...current }; for (const member of filtered) { if (Object.keys(next).length >= 100) break; next[member.id] ??= ""; } return next; })} className="my-3 text-xs text-gray-300 underline">Select matching members (up to 100)</button>
             <div className="max-h-80 space-y-1 overflow-y-auto">{filtered.length === 0 ? <p className="text-sm text-gray-400">No members found.</p> : filtered.map(member => <div key={member.id} className="flex items-center gap-3 border-b border-white/5 py-2">
               <label className="flex min-w-0 flex-1 items-center gap-3 text-sm text-white"><input type="checkbox" checked={member.id in selected} disabled={!(member.id in selected) && participants.length >= 100} onChange={e => setSelected(current => { const next = { ...current }; if (e.target.checked) next[member.id] = ""; else delete next[member.id]; return next; })} className="accent-red" /><span className="break-words">{member.name}<span className="ml-2 text-xs text-gray-500">{member.domain}</span></span></label>

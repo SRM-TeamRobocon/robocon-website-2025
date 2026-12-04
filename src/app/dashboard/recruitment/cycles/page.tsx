@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import toast from "react-hot-toast";
 import { AlertTriangle, CalendarRange, Plus, Power, PowerOff, Users } from "lucide-react";
 import { useRequireRole } from "@/hooks/use-require-role";
+import { TableSkeleton } from "@/components/ui/RoboconSkeleton";
 
 interface Cycle {
     id: string;
@@ -195,7 +196,7 @@ export default function RecruitmentCyclesPage() {
         }
     };
 
-    if (!ready) return null;
+    if (!ready) return <TableSkeleton rows={5} cols={4} />;
 
     return (
         <div className="space-y-6">
@@ -270,7 +271,7 @@ export default function RecruitmentCyclesPage() {
 
             <div className="border border-white/10 bg-black">
                 {loading ? (
-                    <div className="p-8 text-center text-gray-500 text-sm">Loading...</div>
+                    <TableSkeleton rows={4} cols={4} />
                 ) : cycles.length === 0 ? (
                     <div className="p-8 text-center text-gray-500 text-sm">No recruitment cycles yet.</div>
                 ) : (

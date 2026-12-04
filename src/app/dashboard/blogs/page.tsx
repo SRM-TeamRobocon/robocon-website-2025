@@ -9,6 +9,7 @@ import { useRequireRole } from "@/hooks/use-require-role";
 import BlogCard from "@/components/blog/BlogCard";
 import { Thumb } from "@/components/ContentImageFields";
 import { getBlogExcerpt, type BlogBlock, type BlogVisibility, type BlogStatus } from "@/lib/blog";
+import { DashboardWorkspaceSkeleton, ListRowsSkeleton, SkeletonBox } from "@/components/ui/RoboconSkeleton";
 
 interface FeedBlog {
     id: string;
@@ -53,13 +54,14 @@ function FeedTab({ viewerRole }: { viewerRole: string | null }) {
 
     if (loading) {
         return (
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div role="status" aria-label="Loading blog feed" className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {[0, 1, 2].map((i) => (
-                    <div key={i} className="border border-white/10 bg-black">
-                        <div className="aspect-video w-full animate-pulse bg-white/5" />
-                        <div className="space-y-2 p-5">
-                            <div className="h-4 w-3/4 animate-pulse bg-white/5" />
-                            <div className="h-3 w-full animate-pulse bg-white/5" />
+                    <div key={i} className="robocon-hud-box robocon-hud-scan p-4 space-y-3">
+                        <SkeletonBox className="aspect-video w-full" />
+                        <div className="space-y-2 pt-1">
+                            <SkeletonBox accent className="h-3 w-24" />
+                            <SkeletonBox className="h-4 w-3/4" />
+                            <SkeletonBox className="h-3 w-full" />
                         </div>
                     </div>
                 ))}
@@ -134,7 +136,7 @@ function MineTab() {
         }
     };
 
-    if (loading) return <div className="p-8 text-center text-sm text-gray-500">Loading...</div>;
+    if (loading) return <ListRowsSkeleton rows={4} />;
 
     if (rows.length === 0) {
         return (
@@ -220,7 +222,7 @@ function BlogsPageContent() {
             .catch(() => {});
     }, [ready]);
 
-    if (!ready) return null;
+    if (!ready) return <DashboardWorkspaceSkeleton />;
 
     return (
         <div className="space-y-6">
@@ -285,7 +287,7 @@ function BlogsPageContent() {
 
 export default function BlogsPage() {
     return (
-        <Suspense fallback={null}>
+        <Suspense fallback={<DashboardWorkspaceSkeleton />}>
             <BlogsPageContent />
         </Suspense>
     );

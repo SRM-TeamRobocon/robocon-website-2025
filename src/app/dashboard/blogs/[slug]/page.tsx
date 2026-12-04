@@ -7,6 +7,7 @@ import { ArrowLeft } from "lucide-react";
 import { useRequireRole } from "@/hooks/use-require-role";
 import BlogRenderer from "@/components/blog/BlogRenderer";
 import type { BlogBlock, BlogVisibility } from "@/lib/blog";
+import { SkeletonBox } from "@/components/ui/RoboconSkeleton";
 
 interface BlogDetail {
     title: string;
@@ -35,7 +36,23 @@ export default function DashboardBlogDetailPage() {
             .finally(() => setLoading(false));
     }, [ready, params.slug, router]);
 
-    if (!ready || loading) return null;
+    if (!ready || loading) {
+        return (
+            <div role="status" aria-label="Loading article" className="max-w-3xl space-y-6">
+                <SkeletonBox className="h-4 w-28" />
+                <div className="robocon-hud-box robocon-hud-scan p-6 space-y-4">
+                    <SkeletonBox accent className="h-3 w-24" />
+                    <SkeletonBox className="h-9 w-5/6" />
+                    <SkeletonBox className="h-64 w-full" />
+                </div>
+                <div className="space-y-3">
+                    <SkeletonBox className="h-4 w-full" />
+                    <SkeletonBox className="h-4 w-11/12" />
+                    <SkeletonBox className="h-4 w-4/5" />
+                </div>
+            </div>
+        );
+    }
     if (!blog) return null;
 
     return (

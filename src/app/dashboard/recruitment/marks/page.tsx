@@ -18,6 +18,7 @@ import { RECRUIT_SUBDOMAINS, subDomainLabel, type RecruitSubDomain } from "@/lib
 import { phoneSearchTerm, parseMarksValue, MARKS_ERROR } from "@/lib/recruit-validation";
 import { SortableTh, compareBy, nextSortState, type SortState } from "@/components/recruit/SortableTh";
 import { ExpandToggleCell, DetailRow, DetailField } from "@/components/recruit/ExpandableRow";
+import { TableSkeleton } from "@/components/ui/RoboconSkeleton";
 
 type ExamDomain = RecruitSubDomain;
 
@@ -470,7 +471,7 @@ export default function RecruitmentMarksPage() {
     ? Math.max(0, Math.ceil(distribution.data.length / 24) - 1)
     : 0;
 
-  if (!ready) return null;
+  if (!ready) return <TableSkeleton rows={6} cols={5} />;
 
   return (
     <div className="space-y-6">
@@ -656,7 +657,7 @@ export default function RecruitmentMarksPage() {
 
       <div className="border border-white/10 bg-black">
         {loading ? (
-          <div className="p-8 text-center text-gray-500 text-sm">Loading...</div>
+          <TableSkeleton rows={6} cols={5} />
         ) : rows.length === 0 ? (
           <div className="p-8 text-center text-gray-500 text-sm">
             No recruits selected {subDomainLabel(domain)}.

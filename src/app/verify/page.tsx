@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import AuthNav from "@/components/AuthNav";
+import { AuthCardSkeleton } from "@/components/ui/RoboconSkeleton";
 
 type Status = "loading" | "success" | "already" | "error";
 
@@ -87,7 +88,7 @@ function VerifyContent() {
 
 export default function MemberVerify() {
     return (
-        <Suspense fallback={<div className="min-h-[100dvh]" />}>
+        <Suspense fallback={<AuthCardSkeleton />}>
             <VerifyContent />
         </Suspense>
     );

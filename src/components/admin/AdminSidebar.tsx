@@ -24,7 +24,7 @@ import {
     Download,
     Boxes,
     Box,
-    GraduationCap,
+    // GraduationCap, // Academia feature disabled (preserved for future)
     Wallet,
     CheckSquare,
 } from "lucide-react";
@@ -51,7 +51,7 @@ export const ADMIN_NAV_ITEMS: NavItem[] = [
     { label: BAZAAR_NAME, href: "/dashboard/bazaar", icon: Boxes, roles: ALL_ROLES },
     { label: "Arena 3D", href: "/dashboard/arena", icon: Box, roles: ALL_ROLES },
     { label: "Timetable", href: "/dashboard/timetable", icon: CalendarClock, roles: ALL_ROLES },
-    { label: "Academia", href: "/dashboard/academia", icon: GraduationCap, roles: ALL_ROLES },
+    // { label: "Academia", href: "/dashboard/academia", icon: GraduationCap, roles: ALL_ROLES },
     { label: "Team Splits", href: "/dashboard/splits", icon: Wallet, roles: ALL_ROLES },
     { label: "Website Content", href: "/dashboard/content", icon: Globe2, roles: STAFF_ROLES },
     { label: "Review & Approvals", href: "/dashboard/approvals", icon: ClipboardCheck, roles: ["lead", "admin"] },

@@ -5,6 +5,7 @@ import { MonitorCheck, Search, X } from "lucide-react";
 import { useRequireRole } from "@/hooks/use-require-role";
 import { phoneSearchTerm } from "@/lib/recruit-validation";
 import { GENDERS } from "@/lib/gender";
+import { TableSkeleton } from "@/components/ui/RoboconSkeleton";
 
 type DayFilter = "1" | "2" | "walkin" | "all";
 
@@ -155,7 +156,7 @@ export default function ExamCheckInBoardPage() {
     );
     const dayLabel = day === "all" ? "any exam day" : day === "walkin" ? "walk-in exams" : `Day ${day}`;
 
-    if (!ready) return null;
+    if (!ready) return <TableSkeleton rows={6} cols={6} />;
 
     return (
         <div className="space-y-6">
@@ -249,7 +250,7 @@ export default function ExamCheckInBoardPage() {
             )}
 
             {loading ? (
-                <div className="border border-white/10 bg-black p-8 text-center text-gray-500 text-sm">Loading...</div>
+                <TableSkeleton rows={6} cols={6} />
             ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6 gap-3">
                     {filtered.map((d) => (

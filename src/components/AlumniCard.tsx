@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import PixelRevealImage from "@/components/ui/PixelRevealImage";
 import FacebookBoxFillIcon from "remixicon-react/FacebookBoxFillIcon";
 import InstagramFillIcon from "remixicon-react/InstagramFillIcon";
 import LinkedinBoxFillIcon from "remixicon-react/LinkedinBoxFillIcon";
@@ -42,16 +42,18 @@ export default function AlumniCard({
     <article>
       <div className="group w-[300px] h-[300px] [perspective:1000px] overflow-hidden">
         <div className="relative h-full w-full shadow-xl transition-all duration-500 [transform-style:preserve-3d] group-focus:[transform:rotateY(180deg)] group-hover:[transform:rotateY(180deg)]">
-          <div className="absolute inset-0 bg-slate-100 flex">
-            <Image
+          <div className="absolute inset-0 bg-neutral-950 flex">
+            <PixelRevealImage
               src={PhotoUrl || PLACEHOLDER_PHOTO}
-              alt="Project data image"
-              width={300}
-              height={300}
+              alt={`${Name} — ${Designation}`}
+              fill
               sizes="300px"
-              className="w-auto h-full"
+              cols={8}
+              rows={8}
+              wrapperClassName="w-full h-full"
+              className="w-full h-full object-cover"
               unoptimized={!isSupabaseImage}
-            ></Image>
+            />
             <h1 className="text-xl absolute bottom-2 z-10 w-full bg-black/50 text-white group-hover:hidden text-center">
               {Name} <br />{" "}
               <p className="text-lg">

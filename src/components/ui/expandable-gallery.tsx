@@ -3,10 +3,10 @@
 import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
 import React, { useState, useId, useRef, useEffect, useCallback } from "react";
 import { useOutsideClick } from "@/hooks/use-outside-click";
-import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import PixelRevealImage from "@/components/ui/PixelRevealImage";
 
 export interface GalleryPhoto {
   id: string;
@@ -96,11 +96,14 @@ function Lightbox({
           className="relative h-[78vh] w-full max-w-5xl"
           onClick={(event) => event.stopPropagation()}
         >
-          <Image
+          <PixelRevealImage
             src={photo.src}
             alt={photo.alt}
             fill
             sizes="100vw"
+            cols={10}
+            rows={8}
+            wrapperClassName="w-full h-full"
             className="object-contain"
             priority
           />
@@ -278,10 +281,13 @@ export function ExpandableGallery({
                       className="w-full h-full relative"
                       transition={transition}
                     >
-                      <Image
+                      <PixelRevealImage
                         src={photo.src}
                         alt={photo.alt}
                         fill
+                        cols={8}
+                        rows={8}
+                        wrapperClassName="w-full h-full"
                         className="object-cover select-none pointer-events-none"
                         sizes={
                           isExpanded
