@@ -2,8 +2,8 @@
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import sponsors from "@/../public/sponsors/sponsorsData.js";
-import Image from "next/image";
 import { useEffect, useState } from "react";
+import PixelRevealImage from "@/components/ui/PixelRevealImage";
 
 // Import Swiper styles
 import "swiper/css";
@@ -42,12 +42,16 @@ export default function SponsorCarousel() {
               className=" bg-white w-44 sponsor-clip flex justify-center items-center py-5 pr-5 pl-20"
               key={key}
             >
-              <Image
+              <PixelRevealImage
                 src={`/sponsors/${sponsor}`}
                 alt={sponsor}
                 height={150}
                 width={150}
-              ></Image>
+                cols={6}
+                rows={5}
+                surface="light"
+                className="object-contain"
+              />
             </SwiperSlide>
           );
         })}

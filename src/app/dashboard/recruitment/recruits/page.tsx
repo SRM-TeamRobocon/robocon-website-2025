@@ -11,6 +11,7 @@ import { GENDERS, genderLabel } from "@/lib/gender";
 import { ExpandToggleCell, DetailRow, DetailField } from "@/components/recruit/ExpandableRow";
 import Select from "@/components/ui/select";
 import EditRecruitModal from "@/components/recruit/EditRecruitModal";
+import { TableSkeleton } from "@/components/ui/RoboconSkeleton";
 
 const DOMAIN_GROUPS = groupBySubsystem();
 
@@ -172,7 +173,7 @@ export default function RecruitsPage() {
         return `/api/admin/recruitment/recruits/export${qs ? `?${qs}` : ""}`;
     }, [domain, year, gender, search]);
 
-    if (!ready) return null;
+    if (!ready) return <TableSkeleton rows={6} cols={5} />;
 
     return (
         <div className="space-y-6">
@@ -251,7 +252,7 @@ export default function RecruitsPage() {
 
             <div className="border border-white/10 bg-black">
                 {loading ? (
-                    <div className="p-8 text-center text-gray-500 text-sm">Loading...</div>
+                    <TableSkeleton rows={6} cols={5} />
                 ) : error ? (
                     <div className="p-8 text-center text-gray-500 text-sm">{error}</div>
                 ) : recruits.length === 0 ? (

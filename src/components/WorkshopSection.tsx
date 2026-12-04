@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import PixelRevealImage from "@/components/ui/PixelRevealImage";
 
 const workshops = [
     {
@@ -63,10 +63,13 @@ const WorkshopSection = () => {
 
                                 {/* Poster Image */}
                                 <div className="relative w-full aspect-[3/4] overflow-hidden">
-                                    <Image
+                                    <PixelRevealImage
                                         src={workshop.image}
                                         alt={workshop.title}
                                         fill
+                                        cols={8}
+                                        rows={10}
+                                        wrapperClassName="w-full h-full"
                                         className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                                         unoptimized
                                     />

@@ -1,5 +1,6 @@
 import { formatDate } from "@/lib/utils";
 import type { BlogBlock, BlogVisibility } from "@/lib/blog";
+import PixelRevealImage from "@/components/ui/PixelRevealImage";
 
 interface BlogRendererProps {
     title: string;
@@ -14,8 +15,15 @@ export default function BlogRenderer({ title, coverImageUrl, authorName, publish
     return (
         <article className="mx-auto w-full max-w-2xl min-w-0">
             {coverImageUrl && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={coverImageUrl} alt={title} className="mb-6 aspect-video w-full border border-white/10 object-cover" />
+                <PixelRevealImage
+                    nativeImg
+                    src={coverImageUrl}
+                    alt={title}
+                    cols={10}
+                    rows={6}
+                    wrapperClassName="mb-6 aspect-video w-full border border-white/10"
+                    className="h-full w-full object-cover"
+                />
             )}
 
             <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-gray-400">
@@ -55,11 +63,14 @@ export default function BlogRenderer({ title, coverImageUrl, authorName, publish
                     if (block.type === "image") {
                         return (
                             <figure key={index}>
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
+                                <PixelRevealImage
+                                    nativeImg
                                     src={block.url}
                                     alt={block.caption || ""}
-                                    className="mx-auto max-h-[32rem] w-full border border-white/10 bg-black/20 object-contain"
+                                    cols={10}
+                                    rows={6}
+                                    wrapperClassName="mx-auto w-full border border-white/10 bg-black/20"
+                                    className="mx-auto max-h-[32rem] w-full object-contain"
                                 />
                                 {block.caption && <figcaption className="mt-2 break-words text-center text-xs text-gray-500">{block.caption}</figcaption>}
                             </figure>

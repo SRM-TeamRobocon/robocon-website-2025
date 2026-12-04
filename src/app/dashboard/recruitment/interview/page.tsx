@@ -24,6 +24,7 @@ import {
     RefreshCw,
 } from "lucide-react";
 import { useRequireRole } from "@/hooks/use-require-role";
+import { DashboardWorkspaceSkeleton, ListRowsSkeleton } from "@/components/ui/RoboconSkeleton";
 import {
     RECRUIT_SUBDOMAINS,
     subDomainLabel,
@@ -529,7 +530,9 @@ function RecruitDetailModal({
                 </div>
 
                 {loading ? (
-                    <div className="p-6 text-center text-sm text-gray-500">Loading...</div>
+                    <div className="p-4">
+                        <ListRowsSkeleton rows={3} />
+                    </div>
                 ) : error || !token ? (
                     <div className="p-6 text-center text-sm text-red-400">{error || "Could not load this recruit"}</div>
                 ) : (
@@ -716,9 +719,7 @@ function InterviewResultsList() {
                 <span className="text-xs text-gray-500">({rows.length} total)</span>
             </div>
             {loading ? (
-                <div className="border border-white/10 bg-black p-6 text-center text-sm text-gray-500">
-                    Loading...
-                </div>
+                <ListRowsSkeleton rows={4} />
             ) : rows.length === 0 ? (
                 <div className="border border-white/10 bg-black p-6 text-center text-sm text-gray-500">
                     No results logged yet. They&apos;ll show up here as tables call recruits in.
@@ -840,7 +841,9 @@ function WaitingForInterviewDomainSection({ subDomain }: { subDomain: RecruitSub
             {!collapsed && (
                 <div className="border-t border-white/10">
                     {loading ? (
-                        <div className="p-8 text-center text-gray-500 text-sm">Loading...</div>
+                        <div className="p-4">
+                            <ListRowsSkeleton rows={3} />
+                        </div>
                     ) : rows.length === 0 ? (
                         <div className="p-8 text-center text-gray-500 text-sm">Nobody is waiting for this domain right now.</div>
                     ) : (
@@ -1123,7 +1126,9 @@ function YetToBeInterviewedDomainSection({ subDomain }: { subDomain: RecruitSubD
 
                     <div className="border border-white/10 bg-black">
                         {loading ? (
-                            <div className="p-8 text-center text-gray-500 text-sm">Loading...</div>
+                            <div className="p-4">
+                                <ListRowsSkeleton rows={3} />
+                            </div>
                         ) : rows.length === 0 ? (
                             <div className="p-8 text-center text-gray-500 text-sm">
                                 Everyone shortlisted for this domain has checked in.
@@ -1242,7 +1247,7 @@ export default function InterviewManagementPage() {
         }
     }, [panels, selectedDomain, loadPanels, router]);
 
-    if (!ready) return null;
+    if (!ready) return <DashboardWorkspaceSkeleton />;
 
     const subsystemGroups = groupBySubsystem();
 
@@ -1285,7 +1290,7 @@ export default function InterviewManagementPage() {
                     No active recruitment cycle. Start one from Cycles before opening interview panels.
                 </div>
             ) : loading ? (
-                <div className="p-8 text-center text-gray-500 text-sm">Loading domains...</div>
+                <DashboardWorkspaceSkeleton />
             ) : !selectedDomain ? (
                 <div className="space-y-6">
                     {subsystemGroups.map((group) => (

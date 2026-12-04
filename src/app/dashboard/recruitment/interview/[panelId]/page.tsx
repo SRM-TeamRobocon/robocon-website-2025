@@ -19,6 +19,7 @@ import {
 import { useRequireRole } from "@/hooks/use-require-role";
 import { subDomainFullLabel } from "@/lib/recruit-domains";
 import RecruitProfileCard, { type RecruitProfile } from "@/components/recruit/RecruitProfileCard";
+import { DashboardWorkspaceSkeleton, ListRowsSkeleton } from "@/components/ui/RoboconSkeleton";
 
 // The dedicated page for ONE interview table, reached by joining or creating a table from
 // /dashboard/recruitment/interview. Table controls (Pause/Close/Delete) and result logging
@@ -487,7 +488,9 @@ function DomainWaitingPool({
                 </div>
             </div>
             {loading ? (
-                <div className="p-5 text-center text-gray-500 text-sm">Loading...</div>
+                <div className="p-4">
+                    <ListRowsSkeleton rows={4} />
+                </div>
             ) : rows.length === 0 ? (
                 <div className="p-5 text-center text-gray-500 text-sm">Nobody is waiting.</div>
             ) : (
@@ -643,7 +646,7 @@ export default function PanelInterviewPage() {
         }
     }, [panel, load]);
 
-    if (!ready) return null;
+    if (!ready) return <DashboardWorkspaceSkeleton />;
 
     // Only surface the banner for a status this page doesn't already show prominently -
     // `called` is already the giant Now Serving card in TableSlot, so highlighting it again
@@ -668,7 +671,7 @@ export default function PanelInterviewPage() {
             </Link>
 
             {loading ? (
-                <div className="p-8 text-center text-gray-500 text-sm">Loading table...</div>
+                <DashboardWorkspaceSkeleton />
             ) : gone || !panel ? (
                 <div className="border border-amber-500/30 bg-black p-6 text-sm text-amber-300 space-y-3">
                     <p>This table is no longer available. It may have been deleted.</p>

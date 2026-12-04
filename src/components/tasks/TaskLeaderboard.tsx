@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react";
 import { Trophy, Search, ChevronDown, ChevronUp, CheckCircle2 } from "lucide-react";
 import type { LeaderboardEntry } from "@/lib/tasks";
 import { formatTaskDate } from "./TaskStatusBadge";
+import { SkeletonBox } from "@/components/ui/RoboconSkeleton";
 
 interface TaskLeaderboardProps {
   entries: LeaderboardEntry[];
@@ -93,7 +94,7 @@ export function TaskLeaderboard({
       {loading ? (
         <div className="space-y-2">
           {[0, 1, 2, 3].map((i) => (
-            <div key={i} className="h-10 animate-pulse bg-white/5" />
+            <SkeletonBox key={i} className="h-10 w-full" />
           ))}
         </div>
       ) : filtered.length === 0 ? (

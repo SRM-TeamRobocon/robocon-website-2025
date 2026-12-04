@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { FolderPlus, Pencil, Trash2, Upload, X, Images, ChevronLeft, ChevronRight } from "lucide-react";
 import { Thumb, uploadImageFile } from "@/components/ContentImageFields";
+import { ListRowsSkeleton } from "@/components/ui/RoboconSkeleton";
 
 interface Album {
   id: string;
@@ -304,7 +305,9 @@ export default function AdminGalleryManager({ role }: { role: "member" | "lead" 
           </div>
           <div className="max-h-[70vh] divide-y divide-white/10 overflow-y-auto">
             {loading ? (
-              <div className="p-5 text-gray-400">Loading...</div>
+              <div className="p-4">
+                <ListRowsSkeleton rows={4} />
+              </div>
             ) : albums.length === 0 ? (
               <div className="p-5 text-center">
                 <p className="text-gray-400">No albums yet.</p>

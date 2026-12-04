@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { ContentField, ContentResourceConfig } from "@/lib/content-resources";
 import { Search } from "lucide-react";
+import { ListRowsSkeleton } from "@/components/ui/RoboconSkeleton";
 import {
   IMAGE_URL_FIELDS,
   IMAGE_ARRAY_FIELDS,
@@ -257,7 +258,9 @@ export default function AdminContentManager({ config }: { config: ContentResourc
           </div>
           <div className="max-h-[70vh] divide-y divide-white/10 overflow-y-auto">
             {loading ? (
-              <div className="p-5 text-gray-400">Loading...</div>
+              <div className="p-4">
+                <ListRowsSkeleton rows={5} />
+              </div>
             ) : filteredRows.length === 0 ? (
               <div className="p-5 text-gray-400">{rows.length === 0 ? "No rows yet." : "No matches."}</div>
             ) : (

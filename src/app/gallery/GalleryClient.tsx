@@ -2,9 +2,9 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import Image from "next/image";
 import { Play, Shuffle, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import PixelRevealImage from "@/components/ui/PixelRevealImage";
 import type { Album } from "./AlbumCard";
 import type { GalleryPhoto } from "@/components/ui/expandable-gallery";
 import Player from "./Player";
@@ -457,33 +457,18 @@ function FadeImage({
   priority?: boolean;
   className?: string;
 }) {
-  const [loaded, setLoaded] = useState(false);
-  const [failed, setFailed] = useState(false);
-
   return (
-    <>
-      {failed ? (
-        <div className="absolute inset-0 flex items-center justify-center bg-white/5 px-6 text-center text-sm text-white/60">
-          Sorry, couldn’t load this image.
-        </div>
-      ) : (
-        <div
-          className={cn(
-            "absolute inset-0 bg-white/5 transition-opacity duration-300",
-            loaded ? "opacity-0" : "opacity-100 animate-pulse"
-          )}
-        />
-      )}
-      <Image
-        src={src}
-        alt={alt}
-        fill
-        sizes={sizes}
-        priority={priority}
-        onLoad={() => setLoaded(true)}
-        onError={() => setFailed(true)}
-        className={cn(className, "transition-opacity duration-500", loaded ? "opacity-100" : "opacity-0")}
-      />
-    </>
+    <PixelRevealImage
+      src={src}
+      alt={alt}
+      fill
+      sizes={sizes}
+      priority={priority}
+      cols={8}
+      rows={8}
+      wrapperClassName="w-full h-full"
+      className={className}
+      errorLabel="Sorry, couldn’t load this image."
+    />
   );
 }

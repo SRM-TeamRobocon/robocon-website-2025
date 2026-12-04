@@ -8,6 +8,7 @@ import { RECRUIT_SUBDOMAINS, RECRUIT_SUBDOMAIN_KEYS, subDomainLabel, type Recrui
 import { GENDERS, type Gender } from "@/lib/gender";
 import { RECRUIT_YEARS, type RecruitYear } from "@/lib/recruit-year";
 import { MARKS_ERROR, parseMarksValue } from "@/lib/recruit-validation";
+import { TableSkeleton } from "@/components/ui/RoboconSkeleton";
 
 type ExamDomain = RecruitSubDomain;
 
@@ -147,7 +148,7 @@ export default function RecruitmentCutoffsPage() {
     }
   };
 
-  if (!ready) return null;
+  if (!ready) return <TableSkeleton rows={6} cols={5} />;
 
   return (
     <div className="space-y-6">
@@ -166,7 +167,7 @@ export default function RecruitmentCutoffsPage() {
 
       <div className="border border-white/10 bg-black">
         {loading ? (
-          <div className="p-8 text-center text-gray-500 text-sm">Loading...</div>
+          <TableSkeleton rows={6} cols={5} />
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">

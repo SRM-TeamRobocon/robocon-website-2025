@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { ContentField, ContentResourceConfig } from "@/lib/content-resources";
 import { ImageOff, Upload, X } from "lucide-react";
+import PixelRevealImage from "@/components/ui/PixelRevealImage";
 
 export const IMAGE_URL_FIELDS = new Set(["photo_url", "cover_image_url", "image_url"]);
 export const IMAGE_ARRAY_FIELDS = new Set(["gallery_urls"]);
@@ -47,7 +48,7 @@ export function Thumb({ src, alt, size = 48 }: { src: string | null | undefined;
     return (
       <div
         style={style}
-        className="flex shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-gray-600"
+        className="flex shrink-0 items-center justify-center border border-white/10 bg-white/5 text-gray-600"
       >
         <ImageOff size={Math.round(size * 0.4)} />
       </div>
@@ -55,14 +56,18 @@ export function Thumb({ src, alt, size = 48 }: { src: string | null | undefined;
   }
 
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={src}
-      alt={alt}
-      style={style}
-      onError={() => setBroken(true)}
-      className="shrink-0 rounded-lg border border-white/10 object-cover"
-    />
+    <div style={style} className="shrink-0 overflow-hidden border border-white/10">
+      <PixelRevealImage
+        nativeImg
+        src={src}
+        alt={alt}
+        cols={4}
+        rows={4}
+        wrapperClassName="w-full h-full"
+        onImageError={() => setBroken(true)}
+        className="h-full w-full object-cover"
+      />
+    </div>
   );
 }
 

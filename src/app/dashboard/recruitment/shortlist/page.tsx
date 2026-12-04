@@ -14,6 +14,7 @@ import { GENDERS, genderLabel } from "@/lib/gender";
 import { RECRUIT_YEARS } from "@/lib/recruit-year";
 import { travelMethodLabel } from "@/lib/travel-method";
 import Select from "@/components/ui/select";
+import { TableSkeleton } from "@/components/ui/RoboconSkeleton";
 
 type ExamDomain = RecruitSubDomain;
 
@@ -1097,7 +1098,7 @@ All the best!
 
       <div className="border border-white/10 bg-black">
         {loading ? (
-          <div className="p-8 text-center text-gray-500 text-sm">Loading...</div>
+          <TableSkeleton rows={6} cols={6} />
         ) : visibleRows.length === 0 ? (
           <div className="p-8 text-center text-gray-500 text-sm">No recruits match these filters.</div>
         ) : (
@@ -1252,7 +1253,7 @@ All the best!
 export default function RecruitmentShortlistPage() {
   const ready = useRequireRole(["lead", "admin"]);
 
-  if (!ready) return null;
+  if (!ready) return <TableSkeleton rows={6} cols={6} />;
 
   return (
     <div className="space-y-6">

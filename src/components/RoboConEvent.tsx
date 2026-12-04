@@ -1,8 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
 import { useEffect } from "react";
 
-import Image from "next/image";
 import { BiDownload } from "react-icons/bi";
+import PixelRevealImage from "@/components/ui/PixelRevealImage";
 
 const RoboConEvent = () => {
   return (
@@ -18,9 +18,13 @@ const RoboConEvent = () => {
       </a>
 
       <div className="w-full md:w-1/2 z-10 flex justify-center ">
-        <img
+        <PixelRevealImage
+          nativeImg
           src="/events/ARC.webp"
           alt="Automation & Robotics Challenge"
+          cols={8}
+          rows={8}
+          wrapperClassName="max-w-full flex justify-center"
           className="max-w-full h-[600px] object-contain"
         />
       </div>

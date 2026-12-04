@@ -24,6 +24,7 @@ import { useRoleGate } from "@/hooks/use-require-role";
 import { groupBySubsystem, subDomainLabel } from "@/lib/recruit-domains";
 import { GENDERS } from "@/lib/gender";
 import Select from "@/components/ui/select";
+import { ListRowsSkeleton, TableSkeleton } from "@/components/ui/RoboconSkeleton";
 
 const DOMAIN_GROUPS = groupBySubsystem();
 
@@ -804,7 +805,7 @@ export default function SendMailPage() {
 
     const selectedCount = selectedIds.size;
 
-    if (!ready) return null;
+    if (!ready) return <TableSkeleton rows={6} cols={5} />;
 
     return (
         <div className="space-y-6">
@@ -996,7 +997,7 @@ export default function SendMailPage() {
                     </button>
                 </div>
                 {recentLoading ? (
-                    <p className="text-sm text-gray-500">Loading...</p>
+                    <ListRowsSkeleton rows={2} />
                 ) : recentJobs.length === 0 ? (
                     <p className="text-sm text-gray-500">No sends yet this cycle.</p>
                 ) : (
@@ -1054,7 +1055,7 @@ export default function SendMailPage() {
                                 {expandedJobId === job.id && (
                                     <div className="mt-3 pl-1">
                                         {expandedLoading ? (
-                                            <p className="text-xs text-gray-500">Loading failures...</p>
+                                            <ListRowsSkeleton rows={2} />
                                         ) : expandedFailures && expandedFailures.length > 0 ? (
                                             <>
                                                 <FailureList failures={expandedFailures} />
@@ -1180,7 +1181,7 @@ export default function SendMailPage() {
 
             <div className="border border-white/10 bg-black">
                 {loading ? (
-                    <div className="p-8 text-center text-gray-500 text-sm">Loading...</div>
+                    <TableSkeleton rows={6} cols={5} />
                 ) : error ? (
                     <div className="p-8 text-center text-gray-500 text-sm">{error}</div>
                 ) : filteredRecruits.length === 0 ? (
