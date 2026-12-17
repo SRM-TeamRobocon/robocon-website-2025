@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { AuthCardSkeleton } from "@/components/ui/RoboconSkeleton";
 
 function SuccessContent() {
   const searchParams = useSearchParams();
@@ -93,13 +94,7 @@ function SuccessContent() {
 
 export default function RegSuccessPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen flex items-center justify-center bg-black">
-          <div className="w-8 h-8 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin" />
-        </div>
-      }
-    >
+    <Suspense fallback={<AuthCardSkeleton />}>
       <SuccessContent />
     </Suspense>
   );

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Select from "@/components/ui/select";
 import { RECRUIT_SUBDOMAINS, groupBySubsystem, subDomainFullLabel } from "@/lib/recruit-domains";
 import { recruitFetch } from "@/lib/recruit-fetch-client";
+import { SkeletonBox } from "@/components/ui/RoboconSkeleton";
 
 type TicketCategory = "domain_change" | "general";
 
@@ -130,7 +131,15 @@ export default function TicketsSection({ currentDomains }: { currentDomains: str
         }
     };
 
-    if (loading) return null;
+    if (loading) {
+        return (
+            <div className="border-2 border-red bg-neutral-950 p-6 md:p-8 space-y-4">
+                <SkeletonBox accent className="h-3 w-32" />
+                <SkeletonBox className="h-10 w-full" />
+                <SkeletonBox className="h-20 w-full" />
+            </div>
+        );
+    }
 
     return (
         <div

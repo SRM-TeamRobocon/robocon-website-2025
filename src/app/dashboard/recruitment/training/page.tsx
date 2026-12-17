@@ -24,6 +24,7 @@ import {
     subDomainFullLabel,
     type RecruitSubDomain,
 } from "@/lib/recruit-domains";
+import { ListRowsSkeleton, TableSkeleton } from "@/components/ui/RoboconSkeleton";
 import { todayInIST } from "@/lib/recruit-dates";
 import { phoneSearchTerm } from "@/lib/recruit-validation";
 import { GENDERS } from "@/lib/gender";
@@ -452,7 +453,7 @@ export default function TrainingAttendancePage() {
         };
     }, [detail, search, genderFilter]);
 
-    if (!ready) return null;
+    if (!ready) return <TableSkeleton rows={6} cols={5} />;
 
     return (
         <div className="space-y-6">
@@ -597,7 +598,9 @@ export default function TrainingAttendancePage() {
                             </h2>
                         </div>
                         {loadingSessions ? (
-                            <div className="p-5 text-sm text-gray-500">Loading...</div>
+                            <div className="p-4">
+                                <ListRowsSkeleton rows={3} />
+                            </div>
                         ) : sessions.length === 0 ? (
                             <div className="p-5 text-sm text-gray-500">No sessions yet. Create one above.</div>
                         ) : (
@@ -655,9 +658,7 @@ export default function TrainingAttendancePage() {
                             <p className="text-sm text-gray-400">Create or select a session to view attendance.</p>
                         </div>
                     ) : loadingDetail || !detail ? (
-                        <div className="border border-white/10 bg-black p-10 text-center text-sm text-gray-500">
-                            Loading attendance...
-                        </div>
+                        <TableSkeleton rows={5} cols={4} />
                     ) : (
                         <>
                             <div className="flex flex-wrap items-center justify-between gap-3 border border-white/10 bg-black p-5">
@@ -815,7 +816,7 @@ export default function TrainingAttendancePage() {
                             </p>
                         </div>
                         {loadingRemoved ? (
-                            <div className="p-6 text-center text-sm text-gray-500">Loading...</div>
+                            <TableSkeleton rows={3} cols={4} />
                         ) : removed.length === 0 ? (
                             <div className="p-6 text-center text-sm text-gray-500">No one removed.</div>
                         ) : (
@@ -869,7 +870,7 @@ export default function TrainingAttendancePage() {
                             </p>
                         </div>
                         {loadingOverall ? (
-                            <div className="p-6 text-center text-sm text-gray-500">Loading...</div>
+                            <TableSkeleton rows={4} cols={4} />
                         ) : overallRecruits.length === 0 ? (
                             <div className="p-6 text-center text-sm text-gray-500">No selected recruits yet.</div>
                         ) : (

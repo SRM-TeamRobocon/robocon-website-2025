@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
-import Image from "next/image";
 import Link from "next/link";
+import PixelRevealImage from "@/components/ui/PixelRevealImage";
+import { ListRowsSkeleton } from "@/components/ui/RoboconSkeleton";
 import { AlertTriangle, Clock, MapPin, Package, XCircle, ExternalLink } from "lucide-react";
 import toast from "react-hot-toast";
 import { BazaarNav } from "@/components/bazaar/BazaarNav";
@@ -124,12 +125,7 @@ export default function MyRequestsPage() {
 
       {/* Requests Content */}
       {loading ? (
-        <div className="p-16 border border-white/10 bg-black text-center space-y-2">
-          <div className="w-6 h-6 border-2 border-red border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-xs uppercase tracking-widest text-gray-500 font-bold">
-            Loading Requests...
-          </p>
-        </div>
+        <ListRowsSkeleton rows={5} />
       ) : displayedRequests.length === 0 ? (
         <div className="p-16 border border-white/10 bg-black text-center space-y-3">
           <Clock className="w-10 h-10 text-gray-600 mx-auto" />
@@ -163,10 +159,14 @@ export default function MyRequestsPage() {
                   <div className="flex items-center gap-3">
                     <div className="w-12 h-12 bg-white border border-white/10 shrink-0 relative overflow-hidden flex items-center justify-center p-1">
                       {getBazaarItemPhoto(req.item || { name: req.custom_item_name }) ? (
-                        <Image
+                        <PixelRevealImage
                           src={getBazaarItemPhoto(req.item || { name: req.custom_item_name })!}
                           alt={req.item?.name || req.custom_item_name || "Item"}
                           fill
+                          cols={4}
+                          rows={4}
+                          surface="light"
+                          wrapperClassName="w-full h-full"
                           className="object-contain p-0.5"
                           sizes="48px"
                         />

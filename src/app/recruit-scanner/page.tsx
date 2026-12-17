@@ -9,6 +9,7 @@ import { RECRUIT_SUBDOMAINS, subDomainFullLabel } from "@/lib/recruit-domains";
 import { parseMarksValue, MARKS_ERROR } from "@/lib/recruit-validation";
 import RecruitBackdrop from "@/components/recruit/RecruitBackdrop";
 import Select from "@/components/ui/select";
+import { ScannerSkeleton, SkeletonBox } from "@/components/ui/RoboconSkeleton";
 
 const Html5QrcodeScanner = dynamic(() => import("@/components/recruit/Html5QrcodeScanner"), {
     ssr: false,
@@ -602,7 +603,7 @@ export default function RecruitScannerPage() {
 
     const dismissWalkinPanel = useCallback(() => setWalkinPanel(null), []);
 
-    if (!ready) return null;
+    if (!ready) return <ScannerSkeleton />;
 
     const activeInterviewLabel = interviewSubDomain ? subDomainFullLabel(interviewSubDomain) : "";
     const activeTrainingLabel = trainingSubDomain ? subDomainFullLabel(trainingSubDomain) : "";
@@ -1005,7 +1006,7 @@ export default function RecruitScannerPage() {
                             {rosterLoading && roster.length === 0 ? (
                                 <div className="space-y-2">
                                     {[0, 1, 2].map((i) => (
-                                        <div key={i} className="h-9 animate-pulse bg-white/5" />
+                                        <SkeletonBox key={i} className="h-9 w-full" />
                                     ))}
                                 </div>
                             ) : roster.length === 0 ? (

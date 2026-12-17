@@ -26,6 +26,7 @@ import {
 import { useRequireRole } from "@/hooks/use-require-role";
 
 import { subDomainLabel, subDomainSubsystem, RECRUIT_SUBDOMAIN_KEYS } from "@/lib/recruit-domains";
+import { AnalyticsSkeleton } from "@/components/ui/RoboconSkeleton";
 
 // One tab per pipeline stage. Every stage tab renders the SAME four breakdowns (domain,
 // year, gender, residence) from `stages[]` via <StageBreakdown>, plus a stage-specific
@@ -566,7 +567,7 @@ export default function RecruitmentAnalyticsPage() {
         return map;
     }, [data]);
 
-    if (!ready) return null;
+    if (!ready) return <AnalyticsSkeleton />;
 
     const header = (
         <div>
@@ -585,7 +586,7 @@ export default function RecruitmentAnalyticsPage() {
         return (
             <div className="space-y-6">
                 {header}
-                <Card className="p-8 text-center text-gray-500 text-sm">Loading...</Card>
+                <AnalyticsSkeleton />
             </div>
         );
     }

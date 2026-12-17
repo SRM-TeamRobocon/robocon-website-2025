@@ -11,6 +11,7 @@ import { GENDERS } from "@/lib/gender";
 import PasswordToggle from "@/components/PasswordToggle";
 import AuthNav from "@/components/AuthNav";
 import Select from "@/components/ui/select";
+import { AuthCardSkeleton } from "@/components/ui/RoboconSkeleton";
 
 const DOMAIN_GROUPS = groupBySubsystem();
 
@@ -764,7 +765,7 @@ function Field({
 
 export default function RecruitRegisterPage() {
     return (
-        <Suspense fallback={<div className="min-h-[100dvh] bg-white" />}>
+        <Suspense fallback={<AuthCardSkeleton />}>
             <RecruitRegisterInner />
         </Suspense>
     );

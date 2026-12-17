@@ -76,7 +76,7 @@ export default function Home() {
                   className="w-72 md:w-96"
                   priority
                   sizes="(min-width: 768px) 384px, 288px"
-                ></Image>
+                />
               </div>
             </div>
             <div

@@ -7,6 +7,7 @@ import { ArrowLeft, CalendarClock, Save } from "lucide-react";
 import { useRequireRole } from "@/hooks/use-require-role";
 import TimetableGrid from "@/components/timetable/TimetableGrid";
 import { DEFAULT_CAMPUS, emptySchedule, type TimetableSchedule } from "@/lib/timetable";
+import { TableSkeleton } from "@/components/ui/RoboconSkeleton";
 
 export default function MyTimetablePage() {
     const ready = useRequireRole(["member", "lead", "admin"]);
@@ -61,7 +62,7 @@ export default function MyTimetablePage() {
         }
     };
 
-    if (!ready) return null;
+    if (!ready) return <TableSkeleton rows={7} cols={6} />;
 
     return (
         <div className="space-y-6">
@@ -103,7 +104,7 @@ export default function MyTimetablePage() {
             </div>
 
             {loading ? (
-                <div className="p-8 text-center text-sm text-gray-500">Loading...</div>
+                <TableSkeleton rows={7} cols={6} />
             ) : (
                 <TimetableGrid schedule={schedule} campus={campus} editable onChange={handleChange} onCampusChange={setCampus} />
             )}

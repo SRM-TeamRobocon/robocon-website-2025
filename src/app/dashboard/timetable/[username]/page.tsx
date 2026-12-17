@@ -7,6 +7,7 @@ import { ArrowLeft, CalendarClock, Pencil } from "lucide-react";
 import { useRequireRole } from "@/hooks/use-require-role";
 import TimetableGrid from "@/components/timetable/TimetableGrid";
 import { emptySchedule, type TimetableSchedule } from "@/lib/timetable";
+import { TableSkeleton } from "@/components/ui/RoboconSkeleton";
 
 interface TimetableDetail {
     owner_username: string;
@@ -78,7 +79,7 @@ export default function ViewTimetablePage() {
             .catch(() => {});
     }, [ready, username]);
 
-    if (!ready) return null;
+    if (!ready) return <TableSkeleton rows={7} cols={6} />;
 
     return (
         <div className="space-y-6">
@@ -90,7 +91,7 @@ export default function ViewTimetablePage() {
             </Link>
 
             {loading ? (
-                <div className="p-8 text-center text-sm text-gray-500">Loading...</div>
+                <TableSkeleton rows={7} cols={6} />
             ) : notFound || !detail ? (
                 <div className="border border-white/10 bg-black p-10 text-center">
                     <CalendarClock className="mx-auto mb-3 h-8 w-8 text-gray-700" />

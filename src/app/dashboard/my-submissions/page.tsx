@@ -7,6 +7,7 @@ import { useRequireRole } from "@/hooks/use-require-role";
 import ContentEditForm from "@/components/admin/ContentEditForm";
 import { CONTENT_RESOURCES, type ContentResource } from "@/lib/content-resources";
 import { Thumb, findImageField } from "@/components/ContentImageFields";
+import { ListRowsSkeleton, TableSkeleton } from "@/components/ui/RoboconSkeleton";
 
 interface Submission {
     id: string;
@@ -118,7 +119,7 @@ export default function MySubmissionsPage() {
         }
     };
 
-    if (!ready) return null;
+    if (!ready) return <ListRowsSkeleton rows={5} />;
 
     if (editingProposal) {
         const config = CONTENT_RESOURCES[editingProposal.resource as ContentResource];
@@ -190,7 +191,7 @@ export default function MySubmissionsPage() {
 
             <div className="border border-white/10 bg-black backdrop-blur-xl">
                 {loading ? (
-                    <div className="p-8 text-center text-gray-500 text-sm">Loading submissions...</div>
+                    <TableSkeleton rows={5} cols={4} />
                 ) : rows.length === 0 ? (
                     <div className="p-8 text-center text-gray-500 text-sm">
                         No submissions yet. Propose new content from the Propose Content tab.

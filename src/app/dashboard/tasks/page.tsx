@@ -18,6 +18,8 @@ import {
   ArrowRight,
   Inbox,
 } from "lucide-react";
+import { DashboardTasksSkeleton, TaskSplitWorkspaceSkeleton } from "@/components/ui/RoboconSkeleton";
+import { LoadingCountUp } from "@/components/ui/CountUp";
 import { useRoleGate } from "@/hooks/use-require-role";
 import type {
   LeaderboardEntry,
@@ -230,7 +232,7 @@ export default function TasksInboxPage() {
     }
   };
 
-  if (!ready) return null;
+  if (!ready) return <DashboardTasksSkeleton />;
 
   const isStaffWithoutMemberAccount = actor && !actor.memberId;
 
@@ -274,7 +276,7 @@ export default function TasksInboxPage() {
             <Clock className="w-4 h-4 text-sky-400" />
           </div>
           <p className="mt-2 text-2xl sm:text-3xl font-bold text-white tabular-nums">
-            {loading ? "—" : summary.activeCount}
+            <LoadingCountUp value={summary.activeCount} loading={loading} />
           </p>
         </div>
 
@@ -286,7 +288,7 @@ export default function TasksInboxPage() {
             <ShieldCheck className="w-4 h-4 text-amber-400" />
           </div>
           <p className="mt-2 text-2xl sm:text-3xl font-bold text-amber-300 tabular-nums">
-            {loading ? "—" : summary.pendingVerificationCount}
+            <LoadingCountUp value={summary.pendingVerificationCount} loading={loading} />
           </p>
         </div>
 
@@ -298,7 +300,7 @@ export default function TasksInboxPage() {
             <CheckCircle2 className="w-4 h-4 text-emerald-400" />
           </div>
           <p className="mt-2 text-2xl sm:text-3xl font-bold text-emerald-300 tabular-nums">
-            {loading ? "—" : summary.verifiedCount}
+            <LoadingCountUp value={summary.verifiedCount} loading={loading} />
           </p>
         </div>
 
@@ -311,7 +313,7 @@ export default function TasksInboxPage() {
           </div>
           <div className="mt-2 flex items-baseline justify-between gap-2">
             <p className="text-2xl sm:text-3xl font-bold text-amber-300 tabular-nums">
-              {loading ? "—" : `${summary.totalPoints}`}
+              <LoadingCountUp value={summary.totalPoints} loading={loading} />
               <span className="text-xs font-normal text-amber-400/70 ml-1">pts</span>
             </p>
             {summary.rank !== null && (
@@ -400,11 +402,7 @@ export default function TasksInboxPage() {
           </div>
 
           {loading ? (
-            <div className="p-6 space-y-3">
-              {[0, 1, 2].map((i) => (
-                <div key={i} className="h-20 animate-pulse bg-white/5" />
-              ))}
-            </div>
+            <TaskSplitWorkspaceSkeleton />
           ) : filteredTasks.length === 0 ? (
             <div className="p-10 text-center">
               <Inbox className="w-10 h-10 text-gray-600 mx-auto mb-3" />

@@ -22,6 +22,7 @@ import { RequestActionModal, RequestActionType } from "@/components/bazaar/Reque
 import { AddItemModal } from "@/components/bazaar/AddItemModal";
 import { formatDate } from "@/lib/bazaar/dates";
 import { BazaarRequest } from "@/lib/bazaar/types";
+import { ListRowsSkeleton, TableSkeleton } from "@/components/ui/RoboconSkeleton";
 
 type TabFilter = "all" | "pending" | "approved" | "issued" | "overdue" | "history";
 
@@ -137,12 +138,7 @@ function RequestsQueueContent() {
 
       {/* Requests Table */}
       {loading ? (
-        <div className="p-16 border border-white/10 bg-black text-center space-y-2">
-          <div className="w-6 h-6 border-2 border-red border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-xs uppercase tracking-widest text-gray-500 font-bold">
-            Loading Queue...
-          </p>
-        </div>
+        <TableSkeleton rows={6} cols={5} />
       ) : requests.length === 0 ? (
         <div className="p-16 border border-white/10 bg-black text-center space-y-3">
           <Clock className="w-10 h-10 text-gray-600 mx-auto" />
@@ -357,16 +353,7 @@ function RequestsQueueContent() {
 
 export default function BazaarManageRequestsPage() {
   return (
-    <React.Suspense
-      fallback={
-        <div className="p-16 border border-white/10 bg-black text-center space-y-2">
-          <div className="w-6 h-6 border-2 border-red border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-xs uppercase tracking-widest text-gray-500 font-bold">
-            Loading Queue...
-          </p>
-        </div>
-      }
-    >
+    <React.Suspense fallback={<ListRowsSkeleton rows={5} />}>
       <RequestsQueueContent />
     </React.Suspense>
   );

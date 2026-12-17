@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import Masonry, { ResponsiveMasonry } from "react-responsive-masonry";
 import { X } from "lucide-react";
+import PixelRevealImage from "@/components/ui/PixelRevealImage";
 import type { ContentCardItem } from "./ContentGrid";
 
 export default function ContentModal({ item, onClose }: { item: ContentCardItem | null; onClose: () => void }) {
@@ -89,12 +89,15 @@ export default function ContentModal({ item, onClose }: { item: ContentCardItem 
           aria-label={`Enlarge ${item.name} image`}
           className="relative aspect-video w-full cursor-zoom-in bg-white/5"
         >
-          <Image
+          <PixelRevealImage
             src={item.coverImage}
             alt={item.name}
             fill
             unoptimized
             priority
+            cols={10}
+            rows={6}
+            wrapperClassName="w-full h-full"
             sizes="(max-width: 768px) 100vw, 768px"
             className="object-cover"
           />
@@ -134,12 +137,14 @@ export default function ContentModal({ item, onClose }: { item: ContentCardItem 
                     aria-label={`Enlarge ${item.name} gallery image ${index + 1}`}
                     className="block w-full cursor-zoom-in"
                   >
-                    <Image
+                    <PixelRevealImage
                       src={src}
                       alt={`${item.name} gallery ${index + 1}`}
                       width={800}
                       height={800}
                       unoptimized
+                      cols={8}
+                      rows={6}
                       className="w-full transition duration-200 hover:opacity-80"
                     />
                   </button>
@@ -166,11 +171,15 @@ export default function ContentModal({ item, onClose }: { item: ContentCardItem 
             <X size={18} />
           </button>
           <div className="relative h-[85vh] w-full max-w-5xl">
-            <Image
+            <PixelRevealImage
               src={lightbox}
               alt={`${item.name} enlarged`}
               fill
               unoptimized
+              priority
+              cols={10}
+              rows={8}
+              wrapperClassName="w-full h-full"
               sizes="100vw"
               className="object-contain"
             />

@@ -19,6 +19,12 @@ import {
   X,
   Check,
 } from "lucide-react";
+import {
+  DashboardAssignVerifySkeleton,
+  TaskAssignFormSkeleton,
+  TaskSplitWorkspaceSkeleton,
+} from "@/components/ui/RoboconSkeleton";
+import { LoadingCountUp } from "@/components/ui/CountUp";
 import { canAssignTasks, isTaskOverdue } from "@/lib/tasks";
 import type { SessionRole } from "@/lib/session";
 import type {
@@ -396,7 +402,7 @@ export default function AssignTasksPage() {
     }
   };
 
-  if (!ready) return null;
+  if (!ready) return <DashboardAssignVerifySkeleton />;
 
   return (
     <div className="space-y-6">
@@ -438,7 +444,7 @@ export default function AssignTasksPage() {
             <Users className="w-4 h-4 text-gray-400" />
           </div>
           <p className="mt-2 text-2xl sm:text-3xl font-bold text-white tabular-nums">
-            {loading ? "—" : tasks.length}
+            <LoadingCountUp value={tasks.length} loading={loading} />
           </p>
         </div>
 
@@ -450,7 +456,7 @@ export default function AssignTasksPage() {
             <ShieldCheck className="w-4 h-4 text-amber-400" />
           </div>
           <p className="mt-2 text-2xl sm:text-3xl font-bold text-amber-300 tabular-nums">
-            {loading ? "—" : needsReviewCount}
+            <LoadingCountUp value={needsReviewCount} loading={loading} />
           </p>
         </div>
 
@@ -462,7 +468,7 @@ export default function AssignTasksPage() {
             <Clock className="w-4 h-4 text-sky-400" />
           </div>
           <p className="mt-2 text-2xl sm:text-3xl font-bold text-sky-300 tabular-nums">
-            {loading ? "—" : activeCount}
+            <LoadingCountUp value={activeCount} loading={loading} />
           </p>
         </div>
 
@@ -474,7 +480,7 @@ export default function AssignTasksPage() {
             <Trophy className="w-4 h-4 text-emerald-400" />
           </div>
           <p className="mt-2 text-2xl sm:text-3xl font-bold text-emerald-300 tabular-nums">
-            {loading ? "—" : totalPointsAwarded}
+            <LoadingCountUp value={totalPointsAwarded} loading={loading} />
             <span className="text-xs font-normal text-emerald-400/70 ml-1">pts</span>
           </p>
         </div>
@@ -498,8 +504,11 @@ export default function AssignTasksPage() {
           </button>
         </div>
 
-        {showCreateForm && (
-          <form onSubmit={handleCreateTask} className="p-5 sm:p-6 grid gap-6 lg:grid-cols-12">
+        {showCreateForm &&
+          (loading ? (
+            <TaskAssignFormSkeleton />
+          ) : (
+            <form onSubmit={handleCreateTask} className="p-5 sm:p-6 grid gap-6 lg:grid-cols-12">
             {/* Left: Task Details */}
             <div className="lg:col-span-6 space-y-4">
               <div>
@@ -732,7 +741,7 @@ export default function AssignTasksPage() {
               </button>
             </div>
           </form>
-        )}
+          ))}
       </section>
 
       {/* Section 2: Verification & Tracking Queue */}
@@ -791,11 +800,7 @@ export default function AssignTasksPage() {
         </div>
 
         {loading ? (
-          <div className="p-6 space-y-3">
-            {[0, 1, 2].map((i) => (
-              <div key={i} className="h-20 animate-pulse bg-white/5" />
-            ))}
-          </div>
+          <TaskSplitWorkspaceSkeleton />
         ) : filteredTasks.length === 0 ? (
           <div className="p-10 text-center">
             <ShieldCheck className="w-10 h-10 text-gray-600 mx-auto mb-3" />

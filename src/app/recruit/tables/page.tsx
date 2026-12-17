@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Users } from "lucide-react";
 import { RECRUIT_SUBSYSTEMS } from "@/lib/recruit-domains";
+import { SkeletonBox } from "@/components/ui/RoboconSkeleton";
 
 type NowServing = { token_number: number; first_name: string; called_at: string | null };
 type WaitingToken = { token_number: number; first_name: string };
@@ -103,8 +104,14 @@ export default function RecruitTablesPage() {
             </header>
 
             {loading ? (
-                <div className="flex-1 flex items-center justify-center">
-                    <div className="w-10 h-10 border-4 border-gray-200 border-t-red rounded-full animate-spin" />
+                <div role="status" aria-label="Loading interview tables" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 py-4">
+                    {Array.from({ length: 6 }).map((_, idx) => (
+                        <div key={idx} className="robocon-hud-box robocon-hud-scan p-5 space-y-3">
+                            <SkeletonBox accent={idx === 0} className="h-4 w-36" />
+                            <SkeletonBox className="h-12 w-full" />
+                            <SkeletonBox className="h-8 w-1/2" />
+                        </div>
+                    ))}
                 </div>
             ) : error ? (
                 <p className="flex-1 flex items-center justify-center text-lg text-red font-bold">{error}</p>

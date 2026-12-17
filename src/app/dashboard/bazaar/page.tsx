@@ -1,14 +1,15 @@
 "use client";
 
 import React, { useState, useEffect, useCallback, Suspense } from "react";
-import Image from "next/image";
 import { useSearchParams } from "next/navigation";
+import PixelRevealImage from "@/components/ui/PixelRevealImage";
 import { Search, MapPin, Package, Filter, CheckCircle, Plus, ClipboardList } from "lucide-react";
 import { BazaarNav } from "@/components/bazaar/BazaarNav";
 import { RequestModal } from "@/components/bazaar/RequestModal";
 import { AddItemModal } from "@/components/bazaar/AddItemModal";
 import { BazaarPublicItem, BazaarCategory } from "@/lib/bazaar/types";
 import { getBazaarItemPhoto } from "@/lib/bazaar/images";
+import { BazaarGridSkeleton } from "@/components/ui/RoboconSkeleton";
 
 function BrowseContent() {
   const searchParams = useSearchParams();
@@ -146,12 +147,7 @@ function BrowseContent() {
 
       {/* Components Grid */}
       {loading ? (
-        <div className="p-16 border border-white/10 bg-black text-center space-y-2">
-          <div className="w-6 h-6 border-2 border-red border-t-transparent animate-spin mx-auto" />
-          <p className="text-xs uppercase tracking-widest text-gray-500 font-bold">
-            Loading Inventory...
-          </p>
-        </div>
+        <BazaarGridSkeleton />
       ) : items.length === 0 ? (
         <div className="p-16 border border-white/10 bg-black text-center space-y-3">
           <Package className="w-10 h-10 text-gray-600 mx-auto" />
@@ -192,10 +188,14 @@ function BrowseContent() {
                 <div>
                   <div className="h-44 bg-white relative overflow-hidden border-b border-white/10 flex items-center justify-center p-2.5">
                     {photoUrl ? (
-                      <Image
+                      <PixelRevealImage
                         src={photoUrl}
                         alt={item.name}
                         fill
+                        cols={6}
+                        rows={5}
+                        surface="light"
+                        wrapperClassName="w-full h-full"
                         className="object-contain p-2 group-hover:scale-105 transition-transform duration-300"
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                       />
@@ -289,16 +289,7 @@ function BrowseContent() {
 
 export default function BazaarBrowsePage() {
   return (
-    <Suspense
-      fallback={
-        <div className="p-16 border border-white/10 bg-black text-center space-y-2">
-          <div className="w-6 h-6 border-2 border-red border-t-transparent animate-spin mx-auto" />
-          <p className="text-xs uppercase tracking-widest text-gray-500 font-bold">
-            Loading Bazaar...
-          </p>
-        </div>
-      }
-    >
+    <Suspense fallback={<BazaarGridSkeleton />}>
       <BrowseContent />
     </Suspense>
   );

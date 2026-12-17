@@ -1,6 +1,6 @@
 import { useRouter } from "next/navigation";
 import React from "react";
-import Image from "next/image";
+import PixelRevealImage from "@/components/ui/PixelRevealImage";
 
 const ProjectsDisplay = () => {
   const router = useRouter();
@@ -19,10 +19,13 @@ const ProjectsDisplay = () => {
                 className="group flex-shrink-0 h-[400px] w-1/3 relative"
               >
                 <div className="group flex justify-center text-center relative overflow-hidden w-full h-full">
-                  <Image
+                  <PixelRevealImage
                     src={d.img}
                     alt={`Project ${index + 1}`}
                     fill
+                    cols={8}
+                    rows={8}
+                    wrapperClassName="w-full h-full"
                     className="object-cover ease-in-out duration-500 group-hover:rotate-2 group-hover:scale-125 w-full h-full"
                   />
                   <div className="absolute bg-red w-full h-full opacity-0 transition-opacity duration-500 group-hover:opacity-80 flex items-center justify-center">

@@ -15,6 +15,7 @@ import ChatWidget from "@/components/recruit/ChatWidget";
 import { travelMethodLabel } from "@/lib/travel-method";
 import { genderLabel } from "@/lib/gender";
 import { recruitFetch } from "@/lib/recruit-fetch-client";
+import { SkeletonBox } from "@/components/ui/RoboconSkeleton";
 
 const LanyardBadge = dynamic(() => import("@/components/recruit/LanyardBadge"), { ssr: false });
 
@@ -180,9 +181,19 @@ export default function RecruitDashboardPage() {
 
     if (loading) {
         return (
-            <div className="min-h-screen flex flex-col items-center justify-center bg-white gap-4">
-                <div className="w-12 h-12 border-4 border-black/10 border-t-red rounded-full animate-spin" />
-                <p className="font-mono text-sm text-black/50 tracking-widest">BOOTING...</p>
+            <div role="status" aria-label="Loading recruit dashboard" className="min-h-screen bg-neutral-950 text-white px-4 py-8 md:py-12">
+                <div className="mx-auto w-full max-w-3xl space-y-6">
+                    <div className="robocon-hud-box robocon-hud-scan p-6 space-y-4">
+                        <SkeletonBox accent className="h-3 w-28" />
+                        <SkeletonBox className="h-8 w-56" />
+                        <SkeletonBox className="h-44 w-full" />
+                    </div>
+                    <div className="robocon-hud-box robocon-hud-scan p-6 space-y-3">
+                        <SkeletonBox accent className="h-3 w-32" />
+                        <SkeletonBox className="h-12 w-full" />
+                        <SkeletonBox className="h-12 w-full" />
+                    </div>
+                </div>
             </div>
         );
     }

@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
-import Image from "next/image";
 import LinkedinBoxFillIcon from "remixicon-react/LinkedinBoxFillIcon";
+import PixelRevealImage from "@/components/ui/PixelRevealImage";
 import Link from "next/link";
 
 const JoselinSection = () => {
@@ -59,11 +59,13 @@ const JoselinSection = () => {
                         className="joselin-photo flex-shrink-0"
                     >
                         <div className="relative w-[700px] h-100 flex items-center justify-center overflow-hidden hero-clip2">
-                            <Image
+                            <PixelRevealImage
                                 src="/joselin.png"
                                 alt="Mr. Joselin Retna Kumar"
-                                width={400}
-                                height={650}
+                                fill
+                                cols={8}
+                                rows={8}
+                                wrapperClassName="w-full h-full"
                                 className="object-cover w-full h-full"
                                 unoptimized
                             />

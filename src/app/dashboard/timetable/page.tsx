@@ -6,6 +6,7 @@ import { ArrowLeft, CalendarClock, CalendarOff, PenSquare, Search, User, Users }
 import { useRoleGate } from "@/hooks/use-require-role";
 import WhoIsFreePanel from "@/components/timetable/WhoIsFreePanel";
 import DayOrderBanner from "@/components/timetable/DayOrderBanner";
+import { ListRowsSkeleton, TableSkeleton } from "@/components/ui/RoboconSkeleton";
 
 interface TimetableEntry {
     owner_username: string;
@@ -59,7 +60,7 @@ export default function TimetableDirectoryPage() {
             .sort((a, b) => a.owner_name.localeCompare(b.owner_name));
     }, [rows, search, domainTab]);
 
-    if (!ready) return null;
+    if (!ready) return <TableSkeleton rows={6} cols={5} />;
 
     return (
         <div className="space-y-6">
@@ -141,7 +142,7 @@ export default function TimetableDirectoryPage() {
             </div>
 
             {loading ? (
-                <div className="p-8 text-center text-sm text-gray-500">Loading...</div>
+                <ListRowsSkeleton rows={5} />
             ) : filtered.length === 0 ? (
                 <div className="border border-white/10 bg-black p-10 text-center">
                     <CalendarClock className="mx-auto mb-3 h-8 w-8 text-gray-700" />

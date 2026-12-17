@@ -6,6 +6,7 @@ import { Ticket as TicketIcon, CheckCircle2 } from "lucide-react";
 import { useRoleGate } from "@/hooks/use-require-role";
 import { RECRUIT_SUBDOMAINS, subDomainFullLabel } from "@/lib/recruit-domains";
 import Select from "@/components/ui/select";
+import { ListRowsSkeleton } from "@/components/ui/RoboconSkeleton";
 
 type TicketRow = {
     id: string;
@@ -145,7 +146,7 @@ export default function TicketsPage() {
         load();
     }, [ready, load]);
 
-    if (!ready) return null;
+    if (!ready) return <ListRowsSkeleton rows={5} />;
 
     return (
         <div className="space-y-6">
@@ -164,7 +165,7 @@ export default function TicketsPage() {
                     No active recruitment cycle.
                 </div>
             ) : loading ? (
-                <div className="p-8 text-center text-gray-500 text-sm">Loading...</div>
+                <ListRowsSkeleton rows={5} />
             ) : tickets.length === 0 ? (
                 <div className="border border-white/10 bg-black p-8 text-center text-sm text-gray-500">
                     No tickets yet.

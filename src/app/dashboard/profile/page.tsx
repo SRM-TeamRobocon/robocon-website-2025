@@ -6,6 +6,7 @@ import { UserCircle, Mail, Link2 } from "lucide-react";
 import ContentEditForm from "@/components/admin/ContentEditForm";
 import { CONTENT_RESOURCES } from "@/lib/content-resources";
 import { useGoogleConnect } from "@/hooks/use-google-connect";
+import { ProfileSkeleton } from "@/components/ui/RoboconSkeleton";
 
 const PROFILE_FIELDS = CONTENT_RESOURCES.members.fields.filter(
     (f) => f.name !== "is_active" && f.name !== "display_order"
@@ -148,7 +149,7 @@ export default function ProfilePage() {
         }
     };
 
-    if (mode === "loading") return <div className="text-gray-500 text-sm">Loading...</div>;
+    if (mode === "loading") return <ProfileSkeleton />;
 
     if (mode === "not-ready") {
         return (

@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { useRoleGate } from "@/hooks/use-require-role";
 import { subDomainLabel, subDomainSubsystem } from "@/lib/recruit-domains";
+import { DashboardWorkspaceSkeleton } from "@/components/ui/RoboconSkeleton";
 
 interface FunnelCounts {
     registered: number;
@@ -95,7 +96,7 @@ export default function RecruitmentOverviewPage() {
             .finally(() => setLoading(false));
     }, [ready]);
 
-    if (!ready) return null;
+    if (!ready) return <DashboardWorkspaceSkeleton />;
 
     return (
         <div className="space-y-6">
@@ -110,9 +111,7 @@ export default function RecruitmentOverviewPage() {
             </div>
 
             {loading ? (
-                <div className="border border-red bg-black p-8 text-center text-gray-500 text-sm">
-                    Loading...
-                </div>
+                <DashboardWorkspaceSkeleton />
             ) : error || !data ? (
                 <div className="border border-red bg-black p-8 text-center text-gray-400 text-sm flex flex-col items-center gap-3">
                     <AlertTriangle className="w-6 h-6 text-amber-400" />

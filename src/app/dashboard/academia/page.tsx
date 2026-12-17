@@ -1,9 +1,18 @@
+import { redirect } from "next/navigation";
+
+// ACADEMIA FEATURE DISABLED (preserved for future)
+export default function AcademiaDisabledPage() {
+    redirect("/dashboard");
+}
+
+/*
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { ArrowUpRight, CalendarDays, ChevronLeft, ChevronRight, RefreshCw, Search } from "lucide-react";
 import { useRequireRole } from "@/hooks/use-require-role";
+import { DashboardWorkspaceSkeleton } from "@/components/ui/RoboconSkeleton";
 
 type DataRow = Record<string, unknown>;
 type Tab = "Overview" | "Attendance" | "Timetable" | "Courses" | "Marks" | "Calendar" | "Circulars";
@@ -267,7 +276,7 @@ export default function AcademiaPage() {
     const holidays = records(planner.holidays);
     const circulars = records(data?.circulars);
 
-    if (!ready) return null;
+    if (!ready) return <DashboardWorkspaceSkeleton />;
 
     return <div className="mx-auto max-w-6xl space-y-8 pb-10">
         <header className="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
@@ -284,7 +293,7 @@ export default function AcademiaPage() {
 
         {loadError && <section role="alert" className="flex flex-wrap items-center justify-between gap-3 border border-amber-400/30 px-4 py-3 text-sm text-amber-100"><span>{loadError}</span><button type="button" onClick={() => void load()} disabled={loading} className="min-h-10 px-3 text-sm text-amber-100 underline underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-red disabled:opacity-50">Retry</button></section>}
 
-        {loading && !connected ? <p role="status" className="py-12 text-sm text-gray-400">Checking your Academia session…</p> : !connected ? <section className="max-w-md space-y-6">
+        {loading && !connected ? <DashboardWorkspaceSkeleton /> : !connected ? <section className="max-w-md space-y-6">
             <div><h2 className="text-xl font-semibold text-white">Connect your SRM account</h2><p className="mt-2 text-sm leading-6 text-gray-400">Sign in to view your attendance, timetable, courses and marks.</p></div>
             <form onSubmit={connect} className="space-y-4">
                 <label className="block text-sm text-gray-300">SRM username<input autoComplete="username" required value={username} onChange={(event) => setUsername(event.target.value)} className="mt-2 block min-h-11 w-full border border-white/20 bg-transparent px-3 text-sm text-white outline-none focus:border-red focus-visible:ring-1 focus-visible:ring-red" /></label>
@@ -312,3 +321,4 @@ export default function AcademiaPage() {
         <footer className="border-t border-white/10 pt-4 text-xs text-gray-500">Data from Edutech SRM</footer>
     </div>;
 }
+*/

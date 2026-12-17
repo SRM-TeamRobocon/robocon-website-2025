@@ -8,6 +8,7 @@ import Link from "next/link";
 import { useRequireRole } from "@/hooks/use-require-role";
 import { displayNameForUsername } from "@/lib/admin-users";
 import BlogEditor, { type BlogDraft } from "@/components/blog/BlogEditor";
+import { FormSkeleton } from "@/components/ui/RoboconSkeleton";
 
 export default function NewBlogPage() {
     const ready = useRequireRole(["member", "lead", "admin"]);
@@ -51,7 +52,7 @@ export default function NewBlogPage() {
         }
     };
 
-    if (!ready) return null;
+    if (!ready) return <FormSkeleton fields={5} />;
 
     return (
         <div className="space-y-6">

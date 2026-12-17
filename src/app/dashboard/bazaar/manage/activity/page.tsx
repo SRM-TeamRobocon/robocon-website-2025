@@ -6,6 +6,7 @@ import { BazaarNav } from "@/components/bazaar/BazaarNav";
 import { AddItemModal } from "@/components/bazaar/AddItemModal";
 import { formatDateTime } from "@/lib/bazaar/dates";
 import { BazaarActivity } from "@/lib/bazaar/types";
+import { ListRowsSkeleton } from "@/components/ui/RoboconSkeleton";
 
 export default function BazaarManageActivityPage() {
   const [logs, setLogs] = useState<BazaarActivity[]>([]);
@@ -77,12 +78,7 @@ export default function BazaarManageActivityPage() {
         </div>
 
         {loading ? (
-          <div className="p-16 text-center space-y-2">
-            <div className="w-6 h-6 border-2 border-red border-t-transparent rounded-full animate-spin mx-auto" />
-            <p className="text-xs uppercase tracking-widest text-gray-500 font-bold">
-              Loading Audit Trail...
-            </p>
-          </div>
+          <ListRowsSkeleton rows={6} />
         ) : logs.length === 0 ? (
           <div className="p-16 text-center space-y-2">
             <History className="w-8 h-8 text-gray-600 mx-auto" />

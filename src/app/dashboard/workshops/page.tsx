@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import CountUp from "react-countup";
 import { Users, Clock3, ShieldCheck, ScanLine, QrCode, ArrowUpRight, Wrench } from "lucide-react";
 import { useRequireRole } from "@/hooks/use-require-role";
+import { DashboardWorkspaceSkeleton, SkeletonBox } from "@/components/ui/RoboconSkeleton";
 
 interface Metric {
     total: number;
@@ -44,7 +45,7 @@ export default function WorkshopsPage() {
             .finally(() => setLoading(false));
     }, []);
 
-    if (!ready) return null;
+    if (!ready) return <DashboardWorkspaceSkeleton />;
 
     return (
         <div className="space-y-8">
@@ -78,7 +79,7 @@ export default function WorkshopsPage() {
                             </div>
                             <div className={`mt-3 text-2xl sm:text-3xl font-black ${card.tone}`}>
                                 {loading ? (
-                                    <span className="inline-block h-8 w-12 bg-white/5 animate-pulse" />
+                                    <SkeletonBox className="inline-block h-8 w-12" />
                                 ) : (
                                     <CountUp end={value} duration={1.1} />
                                 )}

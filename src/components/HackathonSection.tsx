@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { useEffect,useState } from "react";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
+import PixelRevealImage from "@/components/ui/PixelRevealImage";
 // import { BiDownload } from "react-icons/bi";
 
 const HackathonSection = () => {
@@ -32,9 +32,13 @@ const HackathonSection = () => {
         <section className="relative flex flex-col-reverse md:flex-row justify-between w-full h-auto min-h-screen md:bg-[url(/events/spiderman-bg.png)] bg-cover bg-center overflow-hidden">
 
             <div className="lg:hidden md:w-1/2 z-10 md:flex md:justify-center ">
-                <img
+                <PixelRevealImage
+                    nativeImg
                     src="/events/hackathon.jpg"
                     alt="Poster"
+                    cols={8}
+                    rows={8}
+                    wrapperClassName="max-w-full flex justify-center"
                     className="max-w-full h-[600px] object-contain"
                 />
             </div>

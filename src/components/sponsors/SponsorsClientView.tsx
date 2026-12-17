@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useEffect, useState, useRef } from "react";
-import Image from "next/image";
 import dynamic from "next/dynamic";
+import PixelRevealImage from "@/components/ui/PixelRevealImage";
 import {
   Globe,
   Cpu,
@@ -23,14 +23,18 @@ import {
 } from "lucide-react";
 import type { Sponsor, PartnerBenefit } from "@/data/sponsors";
 import type { FlexCarouselProps } from "./FlexCarousel";
+import { SkeletonBox } from "@/components/ui/RoboconSkeleton";
 
 // Lazily load the WebGL FlexCarousel client-side only
 const FlexCarousel = dynamic<FlexCarouselProps>(() => import("./FlexCarousel"), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-[520px] flex flex-col items-center justify-center bg-black/60 border border-neutral-900 text-neutral-400">
-      <div className="w-8 h-8 border-2 border-red border-t-transparent animate-spin mb-4" />
-      <p className="text-sm tracking-wider uppercase">Initializing WebGL Engine...</p>
+    <div className="w-full h-[520px] robocon-hud-box robocon-hud-scan p-6 flex items-center justify-center">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 w-full max-w-4xl">
+        {Array.from({ length: 6 }).map((_, idx) => (
+          <SkeletonBox key={idx} accent={idx === 1} className="h-44 w-full" />
+        ))}
+      </div>
     </div>
   ),
 });
@@ -587,11 +591,15 @@ export default function SponsorsClientView({
                   className="group bg-neutral-900/90 border border-neutral-800 hover:border-red p-6 flex flex-col items-center justify-center transition-all duration-300"
                 >
                   <div className="bg-white w-full h-32 p-4 flex items-center justify-center mb-4">
-                    <Image
+                    <PixelRevealImage
                       src={sponsor.logo}
                       alt={sponsor.name}
                       width={180}
                       height={90}
+                      cols={6}
+                      rows={4}
+                      surface="light"
+                      wrapperClassName="max-h-full max-w-full flex items-center justify-center"
                       className="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform"
                     />
                   </div>
@@ -654,11 +662,15 @@ export default function SponsorsClientView({
 
               {/* Logo Box */}
               <div className="bg-white w-full sm:w-56 h-36 sm:h-40 p-4 flex items-center justify-center shrink-0 border border-neutral-200">
-                <Image
+                <PixelRevealImage
                   src={sponsor.logo}
                   alt={sponsor.name}
                   width={200}
                   height={100}
+                  cols={6}
+                  rows={4}
+                  surface="light"
+                  wrapperClassName="max-h-full max-w-full flex items-center justify-center"
                   className="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300"
                 />
               </div>
